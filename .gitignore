@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.pnpm-store
 dist
 dist-ssr
 *.local
@@ -22,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Manual oficial do jogo base (material da editora, não redistribuir)
+src/assets/asteria_manual_asteria_atualizado_321977.pdf

@@ -1,122 +1,1538 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { Dispatch, ReactNode, SetStateAction } from 'react'
+// Fontes empacotadas no build (funcionam offline). Latin cobre o pt-BR.
+import '@fontsource/orbitron/latin-700.css'
+import '@fontsource/rajdhani/latin-500.css'
+import '@fontsource/rajdhani/latin-600.css'
+import '@fontsource/rajdhani/latin-700.css'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+import img01 from './assets/cards/01.jpeg'
+import img02 from './assets/cards/02.jpeg'
+import img03 from './assets/cards/03.jpeg'
+import img04 from './assets/cards/04.jpeg'
+import img05 from './assets/cards/05.jpeg'
+import img06 from './assets/cards/06.jpeg'
+import img07 from './assets/cards/07.jpeg'
+import img08 from './assets/cards/08.jpeg'
+import imgBelico from './assets/cards/comandante_belico.jpeg'
+import imgCartografo from './assets/cards/comandante_cartografo.jpeg'
+import imgEngenheira from './assets/cards/comandante_engenheira.jpeg'
+import imgMagnata from './assets/cards/comandante_magnata.jpeg'
+import manualSoloUrl from './assets/manual_solo.pdf?url'
 
+/* ==========================================================================
+   DADOS DO JOGO — edite aqui
+   ========================================================================== */
+
+type AiCard = {
+  id: number
+  title: string
+  planetPriority: string
+  primaryAction: string
+  /** Use "Nenhuma." quando a carta não tiver ação alternativa. */
+  alternativeAction: string
+  pressure: string
+  /** Imagem da carta impressa (opcional). */
+  image?: string
+}
+
+/** Baralho do Automa. Transcrito das imagens em /images. */
+const AI_CARDS: AiCard[] = [
+  {
+    id: 1,
+    title: 'Expansão Agressiva',
+    planetPriority: 'Planeta onde o Jogador está mais avançado.',
+    primaryAction: 'EXPANDIR: Coloca Expandir na área (se já tiver 3, ganha +2 Força).',
+    alternativeAction: 'EXTERMINAR: Avança 1 espaço, +1 Força.',
+    pressure: 'Se Jogador estiver a 1 espaço de Conflito: perde 1 recurso.',
+    image: img01,
+  },
+  {
+    id: 2,
+    title: 'Coleta Sistemática',
+    planetPriority: 'Planeta com menos cartas do Automa.',
+    primaryAction: 'EXTRAIR: +1 Energia, +1 Minério. Avança 1 espaço.',
+    alternativeAction: 'EXPANDIR: Baixa Expandir na área de jogo.',
+    pressure: 'Se o Automa tiver menos de 2 recursos: ganha +1 de cada.',
+    image: img02,
+  },
+  {
+    id: 3,
+    title: 'Sondagem Orbital',
+    planetPriority: 'Planeta com menos marcadores no total.',
+    primaryAction: 'EXPLORAR: Abre 1 Planeta (se já tiver 3, vai 1 para a Reserva).',
+    alternativeAction: 'EXTRAIR: +2 Energia, avança 1 espaço.',
+    pressure: 'Se o baralho de Planetas tiver menos de 5 cartas: revele o topo.',
+    image: img03,
+  },
+  {
+    id: 4,
+    title: 'Cerco de Combate',
+    planetPriority: 'Planeta onde há marcador de ambos.',
+    primaryAction: 'EXTERMINAR: Avança 1 espaço. No Conflito deste planeta, +2 Força.',
+    alternativeAction: 'Nenhuma.',
+    pressure: 'Jogador deve descartar 1 carta de Ação OU perder 2 recursos.',
+    image: img04,
+  },
+  {
+    id: 5,
+    title: 'Manobra de Engenharia',
+    planetPriority: 'Planeta com carta Expandir do Automa.',
+    primaryAction: 'EXPANDIR: Coloca Expandir na área (se já tiver 3, avança 1 espaço).',
+    alternativeAction: 'EXPLORAR: Abre Planeta (ou Reserva).',
+    pressure: 'O Automa ganha +1 de Força em Conflitos neste turno.',
+    image: img05,
+  },
+  {
+    id: 6,
+    title: 'Invasão em Massa',
+    planetPriority: 'Planeta mais próximo de Conflito.',
+    primaryAction: 'EXTERMINAR: Avança 1 espaço (se for o 1º marcador, avança 2).',
+    alternativeAction: 'EXTRAIR: +2 Minério, +1 Energia.',
+    pressure: 'Jogador perde 1 Minério se tiver 3+ na trilha.',
+    image: img06,
+  },
+  {
+    id: 7,
+    title: 'Exploração Profunda',
+    planetPriority: 'Planeta sem marcador do Automa.',
+    primaryAction: 'EXPLORAR: Abre Planeta (ou Reserva). Automa avança 1 espaço.',
+    alternativeAction: 'EXPANDIR: Baixa Expandir na área.',
+    pressure:
+      'Se o Automa tiver 0 planetas na Reserva e houver 3 planetas abertos: ganha 1 do baralho.',
+    image: img07,
+  },
+  {
+    id: 8,
+    title: 'Mobilização Total',
+    planetPriority: 'Planeta com maior valor de recursos.',
+    primaryAction: 'EXTRAIR: +2 no recurso mais baixo, +1 no mais alto.',
+    alternativeAction: 'EXTERMINAR: Avança 1 espaço. Se houver Conflito, +2 Força.',
+    pressure: 'Se Jogador tiver mais de 4 cartas na mão: descarta 1.',
+    image: img08,
+  },
+]
+
+type Commander = {
+  id: string
+  name: string
+  archetype: string
+  focus: string
+  focusDetail?: string
+  passiveRule: string
+  priorityDecisions: string[]
+  image?: string
+}
+
+/** Comandantes. O primeiro da lista é o padrão. */
+const COMMANDERS: Commander[] = [
+  {
+    id: 'generico',
+    name: 'Genérico',
+    archetype: 'Automa padrão',
+    focus: 'Sem foco especial',
+    passiveRule: 'Nenhuma regra passiva. O Automa segue apenas as cartas de IA.',
+    priorityDecisions: ['Use a Prioridade de Planeta indicada em cada carta.'],
+  },
+  {
+    id: 'belico',
+    name: 'Valerius Vex',
+    archetype: 'Bélico',
+    focus: 'Vitória Militar',
+    focusDetail: 'Domine 3 Planetas',
+    passiveRule:
+      'Sempre que estiver em Conflito, adiciona +1 de Força fixa por carta de Exterminar ativa no planeta.',
+    priorityDecisions: [
+      'Prioriza Planeta mais próximo de Conflito.',
+      'Se sair EXTRAIR e tiver 4+ recursos: converte em EXTERMINAR.',
+      'Se sair EXTERMINAR: avança +1 espaço e ganha +1 Força temporária.',
+    ],
+    image: imgBelico,
+  },
+  {
+    id: 'cartografo',
+    name: 'Kairos Solis',
+    archetype: 'Cartógrafo',
+    focus: 'Vitória de Exploração',
+    focusDetail: '3 abertos + 2 na Reserva',
+    passiveRule:
+      'Começa com 1 Planeta na Reserva. Se houver 3 abertos e mandar Explorar, ganha 1 na Reserva.',
+    priorityDecisions: [
+      'Prioriza Planeta sem marcador ou com menos cartas.',
+      'Se sair EXTERMINAR em planeta vazio: converte em EXPLORAR.',
+      'Se sair EXPLORAR: abre 1 Planeta (ou vai para a Reserva).',
+    ],
+    image: imgCartografo,
+  },
+  {
+    id: 'engenheira',
+    name: 'Lyra-9',
+    archetype: 'Engenheira',
+    focus: 'Vitória Tecnológica',
+    focusDetail: '4 Expandir na área + 1 por Planeta',
+    passiveRule:
+      'Pode manter até 4 cartas Expandir na área. Cada Expandir ativa dá +1 de Força em Conflito.',
+    priorityDecisions: [
+      'Prioriza Planeta onde ainda não tem carta Expandir.',
+      'Se sair EXTRAIR e tiver menos de 2 cartas Expandir na área: converte em EXPANDIR.',
+      'Se sair EXPANDIR: baixa na área (ou +2 Força se cheia).',
+    ],
+    image: imgEngenheira,
+  },
+  {
+    id: 'magnata',
+    name: 'Magnus Vantage',
+    archetype: 'Magnata',
+    focus: 'Vitória Econômica',
+    focusDetail: '8 de cada Recurso',
+    passiveRule:
+      'Começa com recursos em 4/4. Ao Extrair, ganha +1 extra do recurso mais baixo.',
+    priorityDecisions: [
+      'Prioriza Planeta com maior valor de recursos.',
+      'Se não puder cumprir uma ação: converte em EXTRAIR (+2/+2).',
+      'Ao atingir 8 Energia e 8 Minério, marca a Vitória Econômica.',
+    ],
+    image: imgMagnata,
+  },
+]
+
+type Difficulty = {
+  id: string
+  name: string
+  level: 1 | 2 | 3 | 4
+  /** Ajuste de regra, como no manual do modo solo. */
+  description: string
+  /** Quantas cartas de IA o Automa revela no turno `turn` (1, 2, 3...). */
+  cardsPerTurn: (turn: number) => 1 | 2
+  /** Lembrete exibido durante o Conflito (Fase 3). */
+  conflictNote?: string
+  /** Ajuste extra na preparação da partida. */
+  setupNote?: string
+  /** Lembrete exibido quando o Automa revela 2 cartas. */
+  doubleNote?: string
+}
+
+/** Níveis de dificuldade — Manual do Modo Solo, seção 5. */
+const DIFFICULTIES: Difficulty[] = [
+  {
+    id: 'iniciante',
+    name: 'Iniciante',
+    level: 1,
+    description: 'O Automa revela apenas 1 carta de IA por turno.',
+    cardsPerTurn: () => 1,
+  },
+  {
+    id: 'padrao',
+    name: 'Padrão',
+    level: 2,
+    description:
+      'O Automa revela 1 carta de IA por turno e recebe +1 de Força fixa nos conflitos se possuir pelo menos 1 carta Expandir ativa.',
+    cardsPerTurn: () => 1,
+    conflictNote: '+1 de Força fixa se o Automa tiver pelo menos 1 carta Expandir ativa.',
+  },
+  {
+    id: 'veterano',
+    name: 'Veterano',
+    level: 3,
+    description:
+      'O Automa revela 2 cartas de IA apenas em turnos pares (média de 1,5 carta/turno), executando em planetas diferentes se possível.',
+    cardsPerTurn: (turn) => (turn % 2 === 0 ? 2 : 1),
+    doubleNote: 'Execute as 2 cartas em planetas diferentes, se possível.',
+  },
+  {
+    id: 'impossivel',
+    name: 'Impossível',
+    level: 4,
+    description:
+      'O Automa revela 2 cartas de IA em todos os turnos, começa a partida com 1 avanço no primeiro planeta à esquerda e +1 de Força fixa em todos os conflitos.',
+    cardsPerTurn: () => 2,
+    conflictNote: '+1 de Força fixa em todos os conflitos.',
+    setupNote: 'O Automa começa com 1 avanço no primeiro planeta à esquerda.',
+  },
+]
+
+const DEFAULT_DIFFICULTY_ID = 'padrao'
+
+/** Ajustes de preparação de cada Comandante (além da Regra Passiva). */
+const COMMANDER_SETUP: Record<string, string> = {
+  cartografo: 'Comece com 1 Planeta na Reserva do Automa.',
+  magnata: 'Os recursos do Automa começam em 4 Energia / 4 Minério.',
+}
+
+const LINKS = {
+  github: 'https://github.com/brunodahora/asteria-solo-bot',
+  /** Cole aqui o link da página do jogo no BoardGameGeek. */
+  boardGameGeek: '',
+}
+
+const APP_VERSION = '1.1.0'
+
+/* ==========================================================================
+   Estado e utilidades
+   ========================================================================== */
+
+const STORAGE_KEY = 'asteria-solo-bot:v2'
+
+type Tab = 'jogo' | 'regras' | 'creditos'
+const TABS: Tab[] = ['jogo', 'regras', 'creditos']
+
+type TurnRecord = {
+  /** Número do turno do Automa (1, 2, 3...). */
+  turn: number
+  /** Cartas de IA reveladas neste turno, em ordem. */
+  cards: number[]
+  /** O baralho de IA acabou e foi reembaralhado neste turno. */
+  reshuffled: boolean
+}
+
+type GameState = {
+  commanderId: string
+  difficultyId: string
+  /** Ids das cartas que ainda estão no baralho de IA, na ordem de compra. */
+  deck: number[]
+  /** Turnos jogados, do mais antigo ao mais recente. */
+  turns: TurnRecord[]
+  /** Quantas vezes o baralho de IA foi formado (1 = baralho inicial). */
+  cycle: number
+  configured: boolean
+}
+
+const cardById = new Map(AI_CARDS.map((c) => [c.id, c]))
+const ALL_IDS = AI_CARDS.map((c) => c.id)
+
+function randomInt(max: number) {
+  if (globalThis.crypto?.getRandomValues) {
+    const buf = new Uint32Array(1)
+    globalThis.crypto.getRandomValues(buf)
+    return buf[0] % max
+  }
+  return Math.floor(Math.random() * max)
+}
+
+function shuffled(ids: number[]) {
+  const out = [...ids]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1)
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+function freshState(): GameState {
+  return {
+    commanderId: COMMANDERS[0].id,
+    difficultyId: DEFAULT_DIFFICULTY_ID,
+    deck: shuffled(ALL_IDS),
+    turns: [],
+    cycle: 1,
+    configured: false,
+  }
+}
+
+/**
+ * Joga um turno do Automa: revela 1 ou 2 cartas (conforme a dificuldade).
+ * Se o baralho acabar no meio do turno, embaralha as cartas usadas, menos as
+ * que já estão em jogo neste turno. Se acabar no fim do turno, embaralha
+ * todas (Fase 3 — Manutenção).
+ */
+function playTurn(g: GameState, difficulty: Difficulty): GameState {
+  const turn = (g.turns.at(-1)?.turn ?? 0) + 1
+  const count = difficulty.cardsPerTurn(turn)
+  let deck = [...g.deck]
+  let cycle = g.cycle
+  let reshuffled = false
+  const cards: number[] = []
+  for (let i = 0; i < count; i++) {
+    if (deck.length === 0) {
+      deck = shuffled(ALL_IDS.filter((id) => !cards.includes(id)))
+      cycle++
+      reshuffled = true
+    }
+    cards.push(deck.shift()!)
+  }
+  if (deck.length === 0) {
+    deck = shuffled(ALL_IDS)
+    cycle++
+    reshuffled = true
+  }
+  return { ...g, deck, cycle, turns: [...g.turns, { turn, cards, reshuffled }] }
+}
+
+const isIdList = (v: unknown): v is number[] =>
+  Array.isArray(v) && v.every((id) => typeof id === 'number' && cardById.has(id))
+
+/** Carrega o estado salvo; descarta se estiver inválido ou se as cartas mudaram. */
+function loadState(): GameState {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return freshState()
+    const s = JSON.parse(raw) as Partial<GameState>
+    const validDeck = isIdList(s.deck) && new Set(s.deck).size === s.deck.length
+    const validTurns =
+      Array.isArray(s.turns) &&
+      s.turns.every(
+        (t) =>
+          t &&
+          Number.isInteger(t.turn) &&
+          isIdList(t.cards) &&
+          t.cards.length > 0 &&
+          t.cards.length <= 2,
+      )
+    if (!validDeck || !validTurns || s.deck!.length === 0) return freshState()
+    return {
+      commanderId: COMMANDERS.some((c) => c.id === s.commanderId)
+        ? s.commanderId!
+        : COMMANDERS[0].id,
+      difficultyId: DIFFICULTIES.some((d) => d.id === s.difficultyId)
+        ? s.difficultyId!
+        : DEFAULT_DIFFICULTY_ID,
+      deck: s.deck!,
+      turns: s.turns!.map((t) => ({ ...t, reshuffled: t.reshuffled === true })),
+      cycle: Number.isInteger(s.cycle) && s.cycle! > 0 ? s.cycle! : 1,
+      configured: s.configured === true,
+    }
+  } catch {
+    return freshState()
+  }
+}
+
+function tabFromHash(): Tab {
+  const h = window.location.hash.replace('#', '')
+  return (TABS as string[]).includes(h) ? (h as Tab) : 'jogo'
+}
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
+/**
+ * Como o jogador chegou ao foco atual. Depois de um clique, Espaço/Enter
+ * continuam comprando carta em vez de reativar o último botão clicado.
+ */
+let lastNavigation: 'pointer' | 'keyboard' = 'pointer'
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', () => (lastNavigation = 'pointer'), true)
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Tab' || e.key.startsWith('Arrow')) lastNavigation = 'keyboard'
+    },
+    true,
+  )
+}
+
+/** Destaca a palavra-chave inicial ("EXPLORAR:") de uma ação. */
+function ActionText({ text }: { text: string }) {
+  const m = text.match(/^([A-ZÀ-Ý]{3,}):\s*(.*)$/s)
+  if (!m) return <>{text}</>
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#documentation-icon`}></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href={`${import.meta.env.BASE_URL}icons.svg#social-icon`}></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#github-icon`}></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#discord-icon`}></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#x-icon`}></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href={`${import.meta.env.BASE_URL}icons.svg#bluesky-icon`}></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <b>{m[1]}:</b> {m[2]}
     </>
   )
 }
 
-export default App
+/* ==========================================================================
+   Ícones
+   ========================================================================== */
+
+function AsteriaMark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 45 24 24 45 3 24Z" stroke="currentColor" strokeWidth="2.5" />
+      <path
+        d="M24 14 34 24 24 34 14 24Z"
+        fill="currentColor"
+        fillOpacity=".25"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <path
+        d="M24 9v6M24 33v6M9 24h6M33 24h6"
+        stroke="#3CE0FF"
+        strokeWidth="2.5"
+        strokeLinecap="square"
+      />
+    </svg>
+  )
+}
+
+const icon = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    {d}
+  </svg>
+)
+
+const Icons = {
+  play: icon(<path d="M4 4h16v16H4zM9 8l7 4-7 4z" />),
+  rules: icon(<path d="M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h4" />),
+  credits: icon(<path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7zM9 12l2 2 4-4" />),
+  draw: icon(<path d="M7 3h10v14H7zM12 21v-4M9 19l3 3 3-3" />),
+  shuffle: icon(<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />),
+  gear: icon(
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
+    </>,
+  ),
+  close: icon(<path d="M5 5l14 14M19 5 5 19" />),
+  chevron: icon(<path d="M6 9l6 6 6-6" />),
+  image: icon(
+    <>
+      <path d="M3 4h18v16H3z" />
+      <path d="M3 16l5-5 4 4 3-3 6 6" />
+    </>,
+  ),
+  hud: icon(<path d="M4 4h16v5H4zM4 12h16v3H4zM4 18h16v2H4z" />),
+  github: icon(
+    <path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-1-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.4-3.6 1.3a12.3 12.3 0 0 0-6.4 0C6.1 1.4 5 1.8 5 1.8a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.5 9c0 5 3 6.3 6 6.6a3 3 0 0 0-1 2.4V22" />,
+  ),
+  dice: icon(
+    <>
+      <path d="M4 4h16v16H4z" />
+      <circle cx="9" cy="9" r="1" fill="currentColor" />
+      <circle cx="15" cy="15" r="1" fill="currentColor" />
+      <circle cx="15" cy="9" r="1" fill="currentColor" />
+      <circle cx="9" cy="15" r="1" fill="currentColor" />
+    </>,
+  ),
+}
+
+/* ==========================================================================
+   App
+   ========================================================================== */
+
+export default function App() {
+  const [tab, setTab] = useState<Tab>(tabFromHash)
+  const [game, setGame] = useState<GameState>(loadState)
+  const [setupOpen, setSetupOpen] = useState(() => !game.configured)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(game))
+    } catch {
+      /* armazenamento indisponível (ex.: modo privado) — segue sem salvar */
+    }
+  }, [game])
+
+  useEffect(() => {
+    const onHash = () => setTab(tabFromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const goTo = (t: Tab) => {
+    setTab(t)
+    if (window.location.hash !== `#${t}`) {
+      history.replaceState(null, '', `#${t}`)
+    }
+    window.scrollTo({ top: 0 })
+  }
+
+  const commander = COMMANDERS.find((c) => c.id === game.commanderId) ?? COMMANDERS[0]
+  const difficulty =
+    DIFFICULTIES.find((d) => d.id === game.difficultyId) ?? DIFFICULTIES[0]
+
+  return (
+    <div className="app">
+      <header className="topbar" inert={setupOpen}>
+        <div className="brand">
+          <AsteriaMark className="brand__mark" />
+          <div>
+            <h1 className="brand__title">Protocolo Asteria</h1>
+            <div className="brand__sub">Companheiro Solo</div>
+          </div>
+        </div>
+        <nav className="nav" aria-label="Navegação principal">
+          <NavButton tab="jogo" current={tab} onSelect={goTo} icon={Icons.play}>
+            Jogo
+          </NavButton>
+          <NavButton tab="regras" current={tab} onSelect={goTo} icon={Icons.rules}>
+            Regras do Bot
+          </NavButton>
+          <NavButton tab="creditos" current={tab} onSelect={goTo} icon={Icons.credits}>
+            Créditos
+          </NavButton>
+        </nav>
+      </header>
+
+      <main className="main" inert={setupOpen}>
+        {tab === 'jogo' && (
+          <GamePage
+            game={game}
+            setGame={setGame}
+            commander={commander}
+            difficulty={difficulty}
+            onOpenSetup={() => setSetupOpen(true)}
+            shortcutsEnabled={!setupOpen}
+          />
+        )}
+        {tab === 'regras' && <RulesPage />}
+        {tab === 'creditos' && <CreditsPage />}
+      </main>
+
+      {setupOpen && (
+        <SetupModal
+          initialCommanderId={game.commanderId}
+          initialDifficultyId={game.difficultyId}
+          canCancel={game.configured}
+          onCancel={() => setSetupOpen(false)}
+          onConfirm={(commanderId, difficultyId, restart) => {
+            setGame((g) =>
+              restart || !g.configured
+                ? { ...freshState(), commanderId, difficultyId, configured: true }
+                : { ...g, commanderId, difficultyId },
+            )
+            setSetupOpen(false)
+            goTo('jogo')
+          }}
+        />
+      )}
+    </div>
+  )
+}
+
+function NavButton({
+  tab,
+  current,
+  onSelect,
+  icon,
+  children,
+}: {
+  tab: Tab
+  current: Tab
+  onSelect: (t: Tab) => void
+  icon: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      className="nav__btn"
+      aria-current={tab === current ? 'page' : undefined}
+      onClick={() => onSelect(tab)}
+    >
+      {icon}
+      <span>{children}</span>
+    </button>
+  )
+}
+
+/* ==========================================================================
+   Página: Jogo
+   ========================================================================== */
+
+function GamePage({
+  game,
+  setGame,
+  commander,
+  difficulty,
+  onOpenSetup,
+  shortcutsEnabled,
+}: {
+  game: GameState
+  setGame: Dispatch<SetStateAction<GameState>>
+  commander: Commander
+  difficulty: Difficulty
+  onOpenSetup: () => void
+  shortcutsEnabled: boolean
+}) {
+  /** Índice em `turns` sendo exibido; null = o turno mais recente. */
+  const [viewIndex, setViewIndex] = useState<number | null>(null)
+  const [showArt, setShowArt] = useState(false)
+  const [animKey, setAnimKey] = useState(0)
+
+  const total = AI_CARDS.length
+  const remaining = game.deck.length
+  const lastIdx = game.turns.length - 1
+  const shownIdx = viewIndex !== null && viewIndex <= lastIdx ? viewIndex : lastIdx
+  const shown = shownIdx >= 0 ? game.turns[shownIdx] : undefined
+  const isLatest = shownIdx === lastIdx
+  const nextTurn = (game.turns.at(-1)?.turn ?? 0) + 1
+  const nextCount = difficulty.cardsPerTurn(nextTurn)
+  const drawLabel = nextCount === 2 ? 'Próximas 2 Cartas' : 'Próxima Carta'
+
+  const draw = useCallback(() => {
+    setGame((g) => playTurn(g, difficulty))
+    setViewIndex(null)
+    setAnimKey((k) => k + 1)
+  }, [difficulty, setGame])
+
+  const reshuffle = useCallback(() => {
+    if (
+      game.deck.length < AI_CARDS.length &&
+      !window.confirm(
+        'Reiniciar o baralho de IA? Todas as cartas voltam ao baralho e ele é embaralhado de novo. O histórico de turnos é mantido.',
+      )
+    ) {
+      return
+    }
+    setGame((g) => ({ ...g, deck: shuffled(ALL_IDS), cycle: g.cycle + 1 }))
+  }, [game.deck.length, setGame])
+
+  // Se o botão focado sumir após revelar, o foco volta para o botão de compra
+  // em vez de cair no <body>.
+  const drawBtnRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (animKey === 0) return
+    const el = document.activeElement
+    if (el && el !== document.body) return
+    if (document.querySelector('.modal')) return
+    drawBtnRef.current?.focus({ preventScroll: true })
+  }, [animKey])
+
+  // Atalho: Espaço ou Enter joga o turno do Automa. Fica de fora quando o
+  // jogador navega pelo teclado num controle, que recebe a tecla normalmente.
+  useEffect(() => {
+    if (!shortcutsEnabled) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== ' ' && e.key !== 'Enter') return
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
+      const el = document.activeElement
+      if (el && el !== document.body) {
+        if (el.matches('input, textarea, select, [contenteditable]')) return
+        // Navegando por Tab: a tecla ativa o controle focado, como de costume.
+        if (lastNavigation === 'keyboard') return
+      }
+      e.preventDefault()
+      draw()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [draw, shortcutsEnabled])
+
+  const announce =
+    shown && isLatest
+      ? `Turno ${shown.turn}: ${shown.cards
+          .map((id) => `carta ${pad(id)}, ${cardById.get(id)!.title}`)
+          .join(' e ')}.`
+      : ''
+
+  const setupNotes = [
+    COMMANDER_SETUP[commander.id],
+    difficulty.setupNote,
+  ].filter((n): n is string => Boolean(n))
+
+  return (
+    <section className="page" aria-labelledby="game-title">
+      <div className="page-head">
+        <div>
+          <span className="eyebrow">
+            Turno {game.turns.at(-1)?.turn ?? 0} · Baralho {game.cycle}
+          </span>
+          <h2 id="game-title">Painel do Automa</h2>
+        </div>
+        <div className="glow">
+          <div className="hud mission-badge" role="group" aria-label="Missão ativa">
+            <div className="mission-badge__item">
+              <span className="mission-badge__label">Comandante</span>
+              <span className="mission-badge__value">{commander.name}</span>
+            </div>
+            <span className="mission-badge__sep" />
+            <div className="mission-badge__item">
+              <span className="mission-badge__label">Nível</span>
+              <span className="mission-badge__value">
+                {difficulty.name}
+                <DifficultyDots level={difficulty.level} />
+              </span>
+            </div>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={onOpenSetup}>
+              {Icons.gear}
+              Configurar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="play-grid">
+        <div>
+          <div className="hud deck-bar">
+            <div className="counter">
+              <span className="counter__text">
+                Cartas restantes: <strong>{remaining}</strong>/{total}
+              </span>
+              <div className="pips" aria-hidden="true">
+                {Array.from({ length: total }, (_, i) => (
+                  <i key={i} className={i < total - remaining ? 'used' : undefined} />
+                ))}
+              </div>
+            </div>
+            <div className="deck-actions">
+              <button ref={drawBtnRef} type="button" className="btn btn--xl" onClick={draw}>
+                {Icons.draw}
+                {drawLabel}
+              </button>
+              <button type="button" className="btn btn--danger" onClick={reshuffle}>
+                {Icons.shuffle}
+                Embaralhar / Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <p className="sr-only" aria-live="polite">
+            {announce}
+          </p>
+
+          <div className="stage">
+            {shown ? (
+              <div key={`${animKey}-${shownIdx}`} className="card-wrap is-entering">
+                <TurnPhases difficulty={difficulty} />
+                {shown.cards.length === 2 && (
+                  <p className="turn-note">
+                    <b>2 cartas neste turno.</b> {difficulty.doubleNote ?? ''}
+                  </p>
+                )}
+                <div className="turn-cards">
+                  {shown.cards.map((id, i) => {
+                    const card = cardById.get(id)!
+                    return showArt && card.image ? (
+                      <div key={id} className="glow--red">
+                        <div className="hud card-art">
+                          <img
+                            src={card.image}
+                            alt={`Carta de IA ${pad(card.id)}: ${card.title}`}
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <CardView
+                        key={id}
+                        card={card}
+                        total={total}
+                        turn={shown.turn}
+                        position={shown.cards.length === 2 ? i + 1 : undefined}
+                        isLatest={isLatest}
+                      />
+                    )
+                  })}
+                </div>
+                {shown.reshuffled && (
+                  <p className="turn-note turn-note--alert">
+                    O baralho de IA acabou neste turno e foi reembaralhado (Fase 3 — Manutenção).
+                  </p>
+                )}
+                <div className="view-toggle">
+                  <button
+                    type="button"
+                    className="btn btn--ghost btn--sm"
+                    onClick={() => setShowArt((v) => !v)}
+                    aria-pressed={showArt}
+                  >
+                    {showArt ? Icons.hud : Icons.image}
+                    {showArt ? 'Ver painel HUD' : 'Ver arte da carta'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <EmptyStage
+                onDraw={draw}
+                drawLabel={drawLabel}
+                commander={commander}
+                setupNotes={setupNotes}
+              />
+            )}
+          </div>
+        </div>
+
+        <aside className="side">
+          <div className="hud side-panel">
+            <h3>
+              Histórico
+              <small>
+                {game.turns.length} {game.turns.length === 1 ? 'turno' : 'turnos'}
+              </small>
+            </h3>
+            {game.turns.length === 0 ? (
+              <p className="muted">Nenhum turno do Automa ainda.</p>
+            ) : (
+              <ol className="history" reversed>
+                {game.turns
+                  .map((t, i) => ({ t, i }))
+                  .reverse()
+                  .map(({ t, i }) => (
+                    <li key={t.turn}>
+                      <button
+                        type="button"
+                        aria-current={i === shownIdx ? 'true' : undefined}
+                        onClick={() => {
+                          setViewIndex(i === lastIdx ? null : i)
+                          setAnimKey((k) => k + 1)
+                        }}
+                      >
+                        <span className="history__turn">T{t.turn}</span>
+                        <span className="history__cards">
+                          {t.cards.map((id) => (
+                            <span key={id} className="history__card">
+                              <span className="history__num">{pad(id)}</span>
+                              <span className="history__title">{cardById.get(id)!.title}</span>
+                            </span>
+                          ))}
+                        </span>
+                        {t.reshuffled && (
+                          <span className="history__flag" title="Baralho reembaralhado">
+                            {Icons.shuffle}
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  ))}
+              </ol>
+            )}
+          </div>
+
+          <div className="hud side-panel">
+            <h3>
+              Nível
+              <small>{difficulty.name}</small>
+            </h3>
+            <p className="muted">{difficulty.description}</p>
+          </div>
+
+          <div className="hud side-panel">
+            <h3>
+              Comandante
+              <small>{commander.archetype}</small>
+            </h3>
+            <CommanderSummary commander={commander} />
+          </div>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+function DifficultyDots({ level }: { level: number }) {
+  return (
+    <span className="diff-dots" role="img" aria-label={`Nível ${level} de 4`}>
+      {[1, 2, 3, 4].map((n) => (
+        <i key={n} className={n <= level ? 'on' : undefined} />
+      ))}
+    </span>
+  )
+}
+
+/** Resumo das 3 fases do turno do Automa (Manual do Modo Solo, seção 2). */
+function TurnPhases({ difficulty }: { difficulty: Difficulty }) {
+  return (
+    <ol className="phases" aria-label="Fases do turno do Automa">
+      <li className="hud phase">
+        <b>Fase 1 · Coleta</b>
+        +1 recurso por Extrair em jogo e por Expandir na área.
+      </li>
+      <li className="hud phase phase--active">
+        <b>Fase 2 · Ação da IA</b>
+        Planeta alvo (empate: o mais à esquerda), conversão do Comandante, ação, marcador e
+        Pressão.
+      </li>
+      <li className="hud phase">
+        <b>Fase 3 · Conflito</b>
+        Resolva Conflitos. Sem planeta aberto, revele um.
+        {difficulty.conflictNote && <em> Nível: {difficulty.conflictNote}</em>}
+      </li>
+    </ol>
+  )
+}
+
+function CardView({
+  card,
+  total,
+  turn,
+  position,
+  isLatest,
+}: {
+  card: AiCard
+  total: number
+  turn: number
+  /** 1 ou 2 quando o turno revela 2 cartas. */
+  position?: number
+  isLatest: boolean
+}) {
+  const noAlt = /^nenhuma\.?$/i.test(card.alternativeAction.trim())
+  return (
+    <div className="glow--red">
+      <article className="hud ai-card" aria-label={`Carta de IA ${pad(card.id)}`}>
+        <header className="hud ai-card__head">
+          <div className="hud ai-card__num">{pad(card.id)}</div>
+          <div>
+            <h3 className="ai-card__title">{card.title}</h3>
+            <div className="ai-card__sub">
+              Carta de IA {pad(card.id)}/{pad(total)}
+            </div>
+          </div>
+        </header>
+
+        <section className="hud ai-section">
+          <div className="ai-section__label">
+            <span className="step">1</span>Prioridade de Planeta
+          </div>
+          <p className="ai-section__text">{card.planetPriority}</p>
+        </section>
+
+        <section className="hud hud--green ai-section ai-section--primary">
+          <div className="ai-section__label">
+            <span className="step">2</span>Ação Principal
+          </div>
+          <p className="ai-section__text">
+            <ActionText text={card.primaryAction} />
+          </p>
+        </section>
+
+        <section className="hud ai-section ai-section--alt">
+          <div className="ai-section__label">
+            <span className="step">3</span>Ação Alternativa
+          </div>
+          <p className="ai-section__text">
+            {noAlt ? card.alternativeAction : <ActionText text={card.alternativeAction} />}
+          </p>
+        </section>
+
+        <section className="hud ai-section ai-section--pressure">
+          <div className="ai-section__label">
+            <span className="step">4</span>Pressão
+          </div>
+          <p className="ai-section__text">{card.pressure}</p>
+        </section>
+
+        <footer className="ai-card__foot">
+          <span>{position ? `Carta ${position} de 2` : 'Protocolo Asteria'}</span>
+          <span>{isLatest ? `Turno ${turn}` : `Turno ${turn} · revisão`}</span>
+        </footer>
+      </article>
+    </div>
+  )
+}
+
+function EmptyStage({
+  onDraw,
+  drawLabel,
+  commander,
+  setupNotes,
+}: {
+  onDraw: () => void
+  drawLabel: string
+  commander: Commander
+  setupNotes: string[]
+}) {
+  return (
+    <div className="hud empty">
+      <div className="empty__radar" aria-hidden="true" />
+      <h3>Preparação do Automa</h3>
+      <ul className="setup-list">
+        <li>Abra 2 planetas no centro da mesa.</li>
+        <li>Coloque os 3 marcadores de Expansão da facção oposta à frente do Automa.</li>
+        <li>
+          Carta de Recursos do Automa em 2 Energia / 2 Minério, salvo ajuste do Comandante.
+        </li>
+        <li>Crie ao lado a Reserva de Planetas do Automa.</li>
+        {setupNotes.map((n) => (
+          <li key={n} className="setup-list__extra">
+            {n}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Comandante: <b>{commander.name}</b>. O baralho de IA já está embaralhado. Você joga
+        primeiro; depois revele o turno do Automa.
+      </p>
+      <button type="button" className="btn btn--xl" onClick={onDraw}>
+        {Icons.draw}
+        {drawLabel}
+      </button>
+      <p style={{ fontSize: '0.85rem' }}>Atalho: Espaço ou Enter</p>
+    </div>
+  )
+}
+
+function CommanderSummary({ commander }: { commander: Commander }) {
+  return (
+    <div className="commander-mini">
+      <div className="commander-mini__focus">
+        {commander.focus}
+        {commander.focusDetail && ` (${commander.focusDetail})`}
+      </div>
+      <h4>Regra Passiva</h4>
+      <p>{commander.passiveRule}</p>
+      <h4>Decisões de Prioridade</h4>
+      <ol>
+        {commander.priorityDecisions.map((d) => (
+          <li key={d}>
+            <ActionText text={d} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+/* ==========================================================================
+   Modal de configuração
+   ========================================================================== */
+
+function SetupModal({
+  initialCommanderId,
+  initialDifficultyId,
+  canCancel,
+  onCancel,
+  onConfirm,
+}: {
+  initialCommanderId: string
+  initialDifficultyId: string
+  canCancel: boolean
+  onCancel: () => void
+  onConfirm: (commanderId: string, difficultyId: string, restart: boolean) => void
+}) {
+  const [commanderId, setCommanderId] = useState(initialCommanderId)
+  const [difficultyId, setDifficultyId] = useState(initialDifficultyId)
+  const dialogRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null
+    dialogRef.current?.querySelector<HTMLInputElement>('input:checked')?.focus()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && canCancel) onCancel()
+    }
+    window.addEventListener('keydown', onKey)
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflow
+      if (prev?.isConnected) prev.focus()
+    }
+  }, [canCancel, onCancel])
+
+  return (
+    <div
+      className="modal-backdrop"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget && canCancel) onCancel()
+      }}
+    >
+      <div
+        ref={dialogRef}
+        className="hud modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="setup-title"
+      >
+        <div className="modal__head">
+          <div>
+            <span className="eyebrow">Preparação da missão</span>
+            <h2 id="setup-title">Configurar Automa</h2>
+          </div>
+          {canCancel && (
+            <button type="button" className="icon-btn" onClick={onCancel} aria-label="Fechar">
+              {Icons.close}
+            </button>
+          )}
+        </div>
+
+        <fieldset className="field">
+          <legend>Comandante</legend>
+          <div className="options">
+            {COMMANDERS.map((c) => (
+              <label key={c.id} className="hud option">
+                <input
+                  type="radio"
+                  name="commander"
+                  value={c.id}
+                  checked={commanderId === c.id}
+                  onChange={() => setCommanderId(c.id)}
+                />
+                {c.image ? (
+                  <img className="option__thumb" src={c.image} alt="" />
+                ) : (
+                  <span className="option__thumb option__thumb--blank" aria-hidden="true">
+                    <AsteriaMark />
+                  </span>
+                )}
+                <span className="option__title">{c.name}</span>
+                <span className="option__meta">{c.archetype}</span>
+                <span className="option__desc">
+                  {c.focus}
+                  {c.focusDetail && ` (${c.focusDetail})`}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="field">
+          <legend>Nível de Dificuldade</legend>
+          <div className="options">
+            {DIFFICULTIES.map((d) => (
+              <label key={d.id} className="hud option">
+                <input
+                  type="radio"
+                  name="difficulty"
+                  value={d.id}
+                  checked={difficultyId === d.id}
+                  onChange={() => setDifficultyId(d.id)}
+                />
+                <span className="option__title">
+                  {d.name}
+                  <DifficultyDots level={d.level} />
+                </span>
+                <span className="option__desc">{d.description}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="modal__foot">
+          {canCancel && (
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => onConfirm(commanderId, difficultyId, false)}
+            >
+              Aplicar sem reiniciar
+            </button>
+          )}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => onConfirm(commanderId, difficultyId, true)}
+          >
+            {Icons.play}
+            {canCancel ? 'Nova partida' : 'Iniciar partida'}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ==========================================================================
+   Página: Regras do Bot — Manual do Modo Solo (Protocolo Asteria)
+   ========================================================================== */
+
+function Placeholder({ children }: { children?: ReactNode }) {
+  return (
+    <div className="hud placeholder">
+      <strong>Regras da casa</strong>
+      {children ?? 'Espaço reservado: cole aqui as suas regras para esta seção.'}
+    </div>
+  )
+}
+
+function RuleSection({
+  idx,
+  title,
+  defaultOpen,
+  children,
+}: {
+  idx: number
+  title: string
+  defaultOpen?: boolean
+  children: ReactNode
+}) {
+  return (
+    <details className="hud rule" open={defaultOpen}>
+      <summary>
+        <span className="rule__idx">{pad(idx)}</span>
+        <h3>{title}</h3>
+        <span className="rule__chev">{Icons.chevron}</span>
+      </summary>
+      <div className="rule__body">{children}</div>
+    </details>
+  )
+}
+
+const VICTORIES = [
+  {
+    name: 'Vitória Militar',
+    points: 3,
+    how: 'Domina 3 planetas vencendo conflitos (vence imediatamente).',
+  },
+  {
+    name: 'Vitória de Exploração',
+    points: 2,
+    how: 'Há 3 planetas abertos na mesa e o Automa acumula 3 planetas na Reserva dele.',
+  },
+  {
+    name: 'Vitória Tecnológica',
+    points: 2,
+    how: 'Possui 3 cartas de Expandir em sua área de jogo (4 para Lyra-9) e 1 carta ativa em cada planeta aberto.',
+  },
+  {
+    name: 'Vitória Econômica',
+    points: 1,
+    how: 'Alcança 9 Energia e 9 Minério na sua Carta de Recursos. Ao marcar o ponto, zera ambos os marcadores (ignora o requisito de cartas na mão).',
+  },
+]
+
+function RulesPage() {
+  return (
+    <section className="page page--narrow" aria-labelledby="rules-title">
+      <div className="page-head">
+        <div>
+          <span className="eyebrow">Manual do Modo Solo</span>
+          <h2 id="rules-title">Regras do Bot</h2>
+        </div>
+        <a className="btn btn--ghost btn--sm" href={manualSoloUrl} target="_blank" rel="noreferrer">
+          {Icons.rules}
+          Manual em PDF
+        </a>
+      </div>
+
+      <p className="rules__intro">
+        O Protocolo Asteria é um modo solo com um baralho de IA enxuto e Comandantes com
+        personalidades diferentes. O Automa <b>não possui mão oculta</b>, <b>não paga custos</b> de
+        cartas e <b>não lê o texto das bordas</b> das cartas de Ação. Ele age por Prioridade de
+        Planeta, Ação Principal ou Alternativa e efeitos de Pressão.
+      </p>
+
+      <div className="rules">
+        <RuleSection idx={1} title="Preparação" defaultOpen>
+          <p>Igual ao jogo base, com estes ajustes para o Automa:</p>
+          <ol>
+            <li>
+              <b>Mesa base.</b> Embaralhe os baralhos de Planetas e de Ação. Abra 2 planetas no
+              centro da mesa, sorteando o lado voltado para cada jogador.
+            </li>
+            <li>
+              <b>Jogador.</b> Escolha sua facção e pegue a mão inicial (3 cartas de Ação + 1 carta
+              de Planeta), a Carta de Recursos em 2 Energia / 2 Minério, a Carta de Objetivo e os
+              marcadores de Expansão e Objetivo.
+            </li>
+            <li>
+              <b>Automa.</b> Coloque à frente dele os 3 marcadores de Expansão da facção oposta e a
+              Carta de Recursos em 2/2, salvo ajuste do Comandante. Crie ao lado a{' '}
+              <b>Reserva de Planetas do Automa</b>.
+            </li>
+            <li>
+              <b>Baralho do Automa.</b> Escolha 1 Comandante (ou jogue com o Genérico) e
+              embaralhe as {AI_CARDS.length} cartas de IA. O app faz isso por você.
+            </li>
+          </ol>
+        </RuleSection>
+
+        <RuleSection idx={2} title="Fluxo do Turno do Automa" defaultOpen>
+          <div className="flow">
+            <div className="hud flow__step">
+              <b>Fase 1 · Coleta</b>Recursos do Automa.
+            </div>
+            <div className="hud flow__step">
+              <b>Fase 2 · Ação da IA</b>Revele e execute.
+            </div>
+            <div className="hud hud--red flow__step is-red">
+              <b>Fase 3 · Conflito</b>Conflito e manutenção.
+            </div>
+          </div>
+          <ol>
+            <li>
+              <b>Coleta.</b> O Automa ganha +1 recurso (Energia ou Minério, alternando ou
+              priorizando o menor valor na trilha) para cada carta Extrair dele em jogo e para
+              cada carta Expandir na sua área de jogo.
+            </li>
+            <li>
+              <b>Ação da IA.</b> Toque em <b>Próxima Carta</b> (2 cartas no Veterano em turnos
+              pares e no Impossível em todos os turnos).
+              <ul>
+                <li>
+                  Escolha o planeta alvo pela <b>Prioridade de Planeta</b> da carta. Em caso de
+                  empate, use o planeta mais à esquerda.
+                </li>
+                <li>
+                  Verifique se a regra de conversão do Comandante se aplica. Senão, execute a{' '}
+                  <b>Ação Principal</b> (ou a <b>Ação Alternativa</b> se a principal não puder ser
+                  feita).
+                </li>
+                <li>
+                  Coloque ou avance o marcador de Expansão do Automa no planeta escolhido. O bot
+                  ignora os recursos impressos nos espaços do planeta.
+                </li>
+                <li>Se a condição de <b>Pressão</b> for cumprida, aplique o efeito na hora.</li>
+              </ul>
+            </li>
+            <li>
+              <b>Conflito e Manutenção.</b> Se o marcador do Automa encontrar o seu num planeta,
+              resolva o Conflito na hora. No fim, se não houver planeta aberto, revele um novo. Se
+              o Baralho de IA acabar, embaralhe as cartas usadas para formar um novo.
+            </li>
+          </ol>
+        </RuleSection>
+
+        <RuleSection idx={3} title="Resolução de Conflitos">
+          <ul>
+            <li>
+              <b>Sua Força:</b> soma normal das suas cartas ativadas no planeta, mais efeitos,
+              mais (opcional) 1 carta de Planeta da sua mão.
+            </li>
+            <li>
+              <b>Força do Automa:</b> soma das naves das cartas do Automa naquele planeta, mais os
+              bônus temporários da carta de IA, mais os bônus passivos do Comandante e do nível.
+            </li>
+            <li>
+              <b>Blefe do Bot:</b> se o Automa tiver cartas na Reserva de Planetas, ele descarta 1
+              e soma a força dela. Se não tiver, vire o topo do Baralho de Planetas, some o valor
+              de ataque e descarte a carta.
+            </li>
+            <li>
+              <b>Desempate e pós-conflito:</b> no empate, vence quem iniciou o conflito na rodada.
+              O vencedor domina o planeta para sua área de jogo. Os dois guardam suas cartas
+              Expandir (limite de 3 na área, ou 4 para Lyra-9).
+            </li>
+          </ul>
+        </RuleSection>
+
+        <RuleSection idx={4} title="Condições de Vitória">
+          <p>
+            Você vence imediatamente ao somar <b>3 pontos</b> na Carta de Objetivo, como no jogo
+            base. O Automa vence ao somar 3 pontos por qualquer combinação destes caminhos:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Conquista</th>
+                <th>Pts</th>
+                <th>Como o Automa cumpre</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VICTORIES.map((v) => (
+                <tr key={v.name}>
+                  <td>
+                    <b>{v.name}</b>
+                  </td>
+                  <td>{v.points}</td>
+                  <td>{v.how}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </RuleSection>
+
+        <RuleSection idx={5} title="Níveis de Dificuldade">
+          <table>
+            <thead>
+              <tr>
+                <th>Nível</th>
+                <th>Ajuste de regra</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DIFFICULTIES.map((d) => (
+                <tr key={d.id}>
+                  <td>
+                    <b>{d.name}</b>
+                    <DifficultyDots level={d.level} />
+                  </td>
+                  <td>{d.description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </RuleSection>
+
+        <RuleSection idx={6} title="Comandantes">
+          <p>
+            Cada Comandante tem um <b>Foco</b> (caminho de vitória), uma <b>Regra Passiva</b>{' '}
+            sempre ativa e <b>Decisões de Prioridade</b> que alteram a leitura das cartas de IA.
+            O texto abaixo segue as cartas impressas.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Comandante</th>
+                <th>Regra Passiva</th>
+                <th>Decisões</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMMANDERS.filter((c) => c.id !== 'generico').map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    <b>{c.name}</b>
+                    <br />
+                    {c.archetype} · {c.focus}
+                    {c.focusDetail && ` (${c.focusDetail})`}
+                  </td>
+                  <td>{c.passiveRule}</td>
+                  <td>{c.priorityDecisions.join(' ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </RuleSection>
+
+        <RuleSection idx={7} title="Baralho de IA">
+          <ul>
+            <li>
+              O baralho tem {AI_CARDS.length} cartas (01 a {pad(AI_CARDS.length)}). O app revela
+              sem repetição até o baralho acabar e então reembaralha sozinho (Fase 3).
+            </li>
+            <li>
+              Se o turno pedir 2 cartas e só restar 1, o app revela a última, reembaralha as
+              outras e completa o turno com uma carta diferente.
+            </li>
+            <li>
+              <b>Embaralhar / Reiniciar</b> devolve todas as cartas ao baralho a qualquer momento.
+              O histórico de turnos é mantido. Toque num turno para revê-lo.
+            </li>
+          </ul>
+        </RuleSection>
+
+        <RuleSection idx={8} title="Regras da Casa">
+          <Placeholder>Espaço reservado: cole aqui as suas regras da casa.</Placeholder>
+        </RuleSection>
+      </div>
+    </section>
+  )
+}
+
+/* ==========================================================================
+   Página: Créditos
+   ========================================================================== */
+
+function CreditsPage() {
+  return (
+    <section className="page credits" aria-labelledby="credits-title">
+      <div className="glow">
+        <div className="hud credits__card">
+          <AsteriaMark className="credits__mark" />
+          <span className="eyebrow" id="credits-title">
+            Créditos
+          </span>
+          <h2 className="credits__name">Bruno Vercelino da Hora</h2>
+          <div className="credits__handle">@brunodahora</div>
+          <div className="credits__roles">
+            <span className="hud tag">Design do Automa</span>
+            <span className="hud tag">Cartas de IA</span>
+            <span className="hud tag">Desenvolvimento do App</span>
+          </div>
+          <div className="credits__divider" />
+          <p className="credits__note">
+            Modo solo não oficial (<b>Protocolo Asteria</b>) idealizado e desenvolvido por Bruno
+            Vercelino da Hora (brunodahora) para o jogo de cartas <b>Asteria</b> (de Augusto
+            Rocha, Glyp Games / MeepleBR). Ferramenta feita por fã, sem vínculo com a editora. Ela
+            não substitui o manual do jogo.
+          </p>
+          <div className="credits__links">
+            <a className="btn btn--ghost btn--sm" href={LINKS.github} target="_blank" rel="noreferrer">
+              {Icons.github}
+              GitHub
+            </a>
+            {LINKS.boardGameGeek ? (
+              <a
+                className="btn btn--ghost btn--sm"
+                href={LINKS.boardGameGeek}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {Icons.dice}
+                BoardGameGeek
+              </a>
+            ) : (
+              <button type="button" className="btn btn--ghost btn--sm" disabled>
+                {Icons.dice}
+                BoardGameGeek (em breve)
+              </button>
+            )}
+          </div>
+          <div className="credits__version">Versão {APP_VERSION} · Funciona offline</div>
+        </div>
+      </div>
+    </section>
+  )
+}
