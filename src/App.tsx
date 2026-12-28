@@ -7,6 +7,7 @@ import '@fontsource/rajdhani/latin-600.css'
 import '@fontsource/rajdhani/latin-700.css'
 import './App.css'
 
+import logoUrl from './assets/logo.webp'
 import manualSoloUrl from './assets/manual_solo.pdf?url'
 
 /* ==========================================================================
@@ -448,24 +449,7 @@ function ActionText({ text }: { text: string }) {
    ========================================================================== */
 
 function AsteriaMark({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M24 3 45 24 24 45 3 24Z" stroke="currentColor" strokeWidth="2.5" />
-      <path
-        d="M24 14 34 24 24 34 14 24Z"
-        fill="currentColor"
-        fillOpacity=".25"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="M24 9v6M24 33v6M9 24h6M33 24h6"
-        stroke="#3CE0FF"
-        strokeWidth="2.5"
-        strokeLinecap="square"
-      />
-    </svg>
-  )
+  return <img className={className} src={logoUrl} alt="" aria-hidden="true" />
 }
 
 const icon = (d: ReactNode) => (

@@ -180,11 +180,10 @@ a {
 }
 
 .brand__mark {
-  width: 34px;
+  width: auto;
   height: 34px;
   flex: none;
-  color: var(--red);
-  filter: drop-shadow(0 0 6px rgba(255, 77, 77, 0.6));
+  filter: drop-shadow(0 0 6px rgba(60, 224, 255, 0.45));
 }
 
 .brand > div {
@@ -1304,10 +1303,9 @@ a {
 }
 
 .credits__mark {
-  width: 70px;
-  height: 70px;
-  color: var(--red);
-  filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.6));
+  width: auto;
+  height: 84px;
+  filter: drop-shadow(0 0 10px rgba(60, 224, 255, 0.45));
 }
 
 .credits__name {

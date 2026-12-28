@@ -4,7 +4,13 @@ import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 
 /** Arquivos de public/ que também entram no cache offline. */
-const PUBLIC_FILES = ['favicon.svg', 'manifest.webmanifest']
+const PUBLIC_FILES = [
+  'favicon.png',
+  'apple-touch-icon.png',
+  'icon-192.png',
+  'icon-512.png',
+  'manifest.webmanifest',
+]
 
 /**
  * Gera dist/sw.js com a lista de todos os arquivos do build, para que o app
