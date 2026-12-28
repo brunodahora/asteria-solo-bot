@@ -1483,3 +1483,13 @@ a {
 .table-scroll {
   overflow-x: auto;
 }
+
+.ai-section__note {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+.ai-section__note + .ai-section__text {
+  margin-top: 10px;
+}
