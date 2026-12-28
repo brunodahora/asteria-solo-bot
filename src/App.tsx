@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Dispatch, ReactNode, SetStateAction } from 'react'
+import type { CSSProperties, Dispatch, ReactNode, SetStateAction } from 'react'
 // Fontes empacotadas no build (funcionam offline). Latin cobre o pt-BR.
 import '@fontsource/orbitron/latin-700.css'
 import '@fontsource/rajdhani/latin-500.css'
@@ -7,110 +7,89 @@ import '@fontsource/rajdhani/latin-600.css'
 import '@fontsource/rajdhani/latin-700.css'
 import './App.css'
 
-import img01 from './assets/cards/01.jpeg'
-import img02 from './assets/cards/02.jpeg'
-import img03 from './assets/cards/03.jpeg'
-import img04 from './assets/cards/04.jpeg'
-import img05 from './assets/cards/05.jpeg'
-import img06 from './assets/cards/06.jpeg'
-import img07 from './assets/cards/07.jpeg'
-import img08 from './assets/cards/08.jpeg'
-import imgBelico from './assets/cards/comandante_belico.jpeg'
-import imgCartografo from './assets/cards/comandante_cartografo.jpeg'
-import imgEngenheira from './assets/cards/comandante_engenheira.jpeg'
-import imgMagnata from './assets/cards/comandante_magnata.jpeg'
 import manualSoloUrl from './assets/manual_solo.pdf?url'
 
 /* ==========================================================================
    DADOS DO JOGO — edite aqui
    ========================================================================== */
 
+type Directive = 'EXTRAIR' | 'EXPANDIR' | 'EXPLORAR' | 'EXTERMINAR'
+
+/** Cor do ícone de cada borda das cartas de Ação. */
+const DIRECTIVE_COLOR: Record<Directive, { name: string; css: string }> = {
+  EXTRAIR: { name: 'Azul', css: '#4d9fff' },
+  EXPANDIR: { name: 'Verde', css: '#3ddc84' },
+  EXPLORAR: { name: 'Roxo', css: '#b07cff' },
+  EXTERMINAR: { name: 'Vermelho', css: '#ff4d4d' },
+}
+
 type AiCard = {
   id: number
   title: string
-  planetPriority: string
-  primaryAction: string
-  /** Use "Nenhuma." quando a carta não tiver ação alternativa. */
-  alternativeAction: string
+  /** Borda ativada nas cartas de Ação do Automa (Diretriz da Rodada). */
+  directive: Directive
+  /** Efeito adicional da carta. Vazio quando não houver. */
+  effect: string
   pressure: string
-  /** Imagem da carta impressa (opcional). */
-  image?: string
 }
 
-/** Baralho do Automa. Transcrito das imagens em /images. */
+/** Baralho de IA — Manual do Modo Solo (Modelo 3), seção 7. */
 const AI_CARDS: AiCard[] = [
   {
     id: 1,
     title: 'Expansão Agressiva',
-    planetPriority: 'Planeta onde o Jogador está mais avançado.',
-    primaryAction: 'EXPANDIR: Coloca Expandir na área (se já tiver 3, ganha +2 Força).',
-    alternativeAction: 'EXTERMINAR: Avança 1 espaço, +1 Força.',
-    pressure: 'Se Jogador estiver a 1 espaço de Conflito: perde 1 recurso.',
-    image: img01,
+    directive: 'EXPANDIR',
+    effect: 'Se já tiver 3 Expandir (4 para Lyra-9), gira as novas para Exterminar.',
+    pressure: 'Se jogador a 1 espaço de Conflito, perde 1 recurso.',
   },
   {
     id: 2,
     title: 'Coleta Sistemática',
-    planetPriority: 'Planeta com menos cartas do Automa.',
-    primaryAction: 'EXTRAIR: +1 Energia, +1 Minério. Avança 1 espaço.',
-    alternativeAction: 'EXPANDIR: Baixa Expandir na área de jogo.',
-    pressure: 'Se o Automa tiver menos de 2 recursos: ganha +1 de cada.',
-    image: img02,
+    directive: 'EXTRAIR',
+    effect: 'Ganha +1 Energia e +1 Minério no total.',
+    pressure: 'Se o Automa tiver < 2 recursos, ganha +1/+1.',
   },
   {
     id: 3,
     title: 'Sondagem Orbital',
-    planetPriority: 'Planeta com menos marcadores no total.',
-    primaryAction: 'EXPLORAR: Abre 1 Planeta (se já tiver 3, vai 1 para a Reserva).',
-    alternativeAction: 'EXTRAIR: +2 Energia, avança 1 espaço.',
-    pressure: 'Se o baralho de Planetas tiver menos de 5 cartas: revele o topo.',
-    image: img03,
+    directive: 'EXPLORAR',
+    effect: 'Abre 1 Planeta (ou manda 1 para a Reserva se já houver 3 abertos).',
+    pressure: 'Se baralho de Planetas < 5 cartas, revele o topo.',
   },
   {
     id: 4,
     title: 'Cerco de Combate',
-    planetPriority: 'Planeta onde há marcador de ambos.',
-    primaryAction: 'EXTERMINAR: Avança 1 espaço. No Conflito deste planeta, +2 Força.',
-    alternativeAction: 'Nenhuma.',
-    pressure: 'Jogador deve descartar 1 carta de Ação OU perder 2 recursos.',
-    image: img04,
+    directive: 'EXTERMINAR',
+    effect: 'Concede +1 de Força no planeta prioritário.',
+    pressure: 'Jogador descarta 1 ação OU perde 2 recursos.',
   },
   {
     id: 5,
     title: 'Manobra de Engenharia',
-    planetPriority: 'Planeta com carta Expandir do Automa.',
-    primaryAction: 'EXPANDIR: Coloca Expandir na área (se já tiver 3, avança 1 espaço).',
-    alternativeAction: 'EXPLORAR: Abre Planeta (ou Reserva).',
-    pressure: 'O Automa ganha +1 de Força em Conflitos neste turno.',
-    image: img05,
+    directive: 'EXPANDIR',
+    effect: '',
+    pressure: 'O Automa ganha +1 de Força em todos os Conflitos neste turno.',
   },
   {
     id: 6,
     title: 'Invasão em Massa',
-    planetPriority: 'Planeta mais próximo de Conflito.',
-    primaryAction: 'EXTERMINAR: Avança 1 espaço (se for o 1º marcador, avança 2).',
-    alternativeAction: 'EXTRAIR: +2 Minério, +1 Energia.',
+    directive: 'EXTERMINAR',
+    effect: 'Se for o 1º marcador no planeta alvo, avança 2 espaços.',
     pressure: 'Jogador perde 1 Minério se tiver 3+ na trilha.',
-    image: img06,
   },
   {
     id: 7,
     title: 'Exploração Profunda',
-    planetPriority: 'Planeta sem marcador do Automa.',
-    primaryAction: 'EXPLORAR: Abre Planeta (ou Reserva). Automa avança 1 espaço.',
-    alternativeAction: 'EXPANDIR: Baixa Expandir na área.',
-    pressure:
-      'Se o Automa tiver 0 planetas na Reserva e houver 3 planetas abertos: ganha 1 do baralho.',
-    image: img07,
+    directive: 'EXPLORAR',
+    effect: '',
+    pressure: 'Se Reserva = 0 e houver 3 planetas abertos, ganha 1 planeta do baralho na Reserva.',
   },
   {
     id: 8,
     title: 'Mobilização Total',
-    planetPriority: 'Planeta com maior valor de recursos.',
-    primaryAction: 'EXTRAIR: +2 no recurso mais baixo, +1 no mais alto.',
-    alternativeAction: 'EXTERMINAR: Avança 1 espaço. Se houver Conflito, +2 Força.',
-    pressure: 'Se Jogador tiver mais de 4 cartas na mão: descarta 1.',
-    image: img08,
+    directive: 'EXTRAIR',
+    effect: 'Ganha +2 no recurso mais baixo e +1 no mais alto.',
+    pressure: 'Se jogador tiver > 4 cartas na mão, descarta 1.',
   },
 ]
 
@@ -122,10 +101,9 @@ type Commander = {
   focusDetail?: string
   passiveRule: string
   priorityDecisions: string[]
-  image?: string
 }
 
-/** Comandantes. O primeiro da lista é o padrão. */
+/** Comandantes, como nas cartas impressas. O primeiro da lista é o padrão. */
 const COMMANDERS: Commander[] = [
   {
     id: 'generico',
@@ -133,37 +111,35 @@ const COMMANDERS: Commander[] = [
     archetype: 'Automa padrão',
     focus: 'Sem foco especial',
     passiveRule: 'Nenhuma regra passiva. O Automa segue apenas as cartas de IA.',
-    priorityDecisions: ['Use a Prioridade de Planeta indicada em cada carta.'],
+    priorityDecisions: ['No Padrão, recebe +1 de Força base nos conflitos.'],
   },
   {
     id: 'belico',
     name: 'Valerius Vex',
     archetype: 'Bélico',
     focus: 'Vitória Militar',
-    focusDetail: 'Domine 3 Planetas',
+    focusDetail: 'Sem bônus fixo por Exterminar',
     passiveRule:
-      'Sempre que estiver em Conflito, adiciona +1 de Força fixa por carta de Exterminar ativa no planeta.',
+      'Sempre que virar uma carta do Baralho de Ação, escolha a borda com o maior valor de Força (desempate: Exterminar → Expandir → Explorar → Extrair).',
     priorityDecisions: [
-      'Prioriza Planeta mais próximo de Conflito.',
-      'Se sair EXTRAIR e tiver 4+ recursos: converte em EXTERMINAR.',
-      'Se sair EXTERMINAR: avança +1 espaço e ganha +1 Força temporária.',
+      'Prioriza o planeta mais próximo de Conflito.',
+      'Se sair EXTRAIR e tiver 4+ recursos: converte em EXTERMINAR (+1 avanço e +1 Força temporária).',
+      'No Padrão, ignora o +1 de Força base.',
     ],
-    image: imgBelico,
   },
   {
     id: 'cartografo',
     name: 'Kairos Solis',
     archetype: 'Cartógrafo',
     focus: 'Vitória de Exploração',
-    focusDetail: '3 abertos + 2 na Reserva',
+    focusDetail: '3 abertos + 3 na Reserva',
     passiveRule:
-      'Começa com 1 Planeta na Reserva. Se houver 3 abertos e mandar Explorar, ganha 1 na Reserva.',
+      'Começa com 1 Planeta na Reserva. Com 3 abertos e ação Explorar, ganha 1 na Reserva. Se tiver 2+ na Reserva: +1 de Força em Conflito.',
     priorityDecisions: [
-      'Prioriza Planeta sem marcador ou com menos cartas.',
+      'Prioriza planeta sem marcador ou com menos cartas.',
       'Se sair EXTERMINAR em planeta vazio: converte em EXPLORAR.',
-      'Se sair EXPLORAR: abre 1 Planeta (ou vai para a Reserva).',
+      'No Padrão, ignora o +1 de Força base.',
     ],
-    image: imgCartografo,
   },
   {
     id: 'engenheira',
@@ -172,28 +148,26 @@ const COMMANDERS: Commander[] = [
     focus: 'Vitória Tecnológica',
     focusDetail: '4 Expandir na área + 1 por Planeta',
     passiveRule:
-      'Pode manter até 4 cartas Expandir na área. Cada Expandir ativa dá +1 de Força em Conflito.',
+      'Pode manter até 4 cartas Expandir na área. Se tiver 2+ cartas Expandir ativas: +1 de Força no total em Conflito.',
     priorityDecisions: [
-      'Prioriza Planeta onde ainda não tem carta Expandir.',
-      'Se sair EXTRAIR e tiver menos de 2 cartas Expandir na área: converte em EXPANDIR.',
-      'Se sair EXPANDIR: baixa na área (ou +2 Força se cheia).',
+      'Prioriza planeta sem carta Expandir do Automa.',
+      'Se sair EXTRAIR e tiver menos de 2 Expandir: converte em EXPANDIR.',
+      'No Padrão, ignora o +1 de Força base.',
     ],
-    image: imgEngenheira,
   },
   {
     id: 'magnata',
     name: 'Magnus Vantage',
     archetype: 'Magnata',
     focus: 'Vitória Econômica',
-    focusDetail: '8 de cada Recurso',
+    focusDetail: '9 Energia / 9 Minério',
     passiveRule:
-      'Começa com recursos em 4/4. Ao Extrair, ganha +1 extra do recurso mais baixo.',
+      'Começa com recursos em 4/4. Ao Extrair, ganha +1 extra do recurso mais baixo. Se tiver 6+ recursos somados: +1 de Força em Conflito.',
     priorityDecisions: [
-      'Prioriza Planeta com maior valor de recursos.',
-      'Se não puder cumprir uma ação: converte em EXTRAIR (+2/+2).',
-      'Ao atingir 8 Energia e 8 Minério, marca a Vitória Econômica.',
+      'Prioriza planeta com maior valor de recursos.',
+      'Se não puder cumprir uma ação: converte em EXTRAIR (+2 no menor, +1 no maior).',
+      'No Padrão, ignora o +1 de Força base.',
     ],
-    image: imgMagnata,
   },
 ]
 
@@ -201,53 +175,56 @@ type Difficulty = {
   id: string
   name: string
   level: 1 | 2 | 3 | 4
+  /** Rótulo do manual: Fácil, Normal, Difícil, Expert. */
+  label: string
   /** Ajuste de regra, como no manual do modo solo. */
   description: string
   /** Quantas cartas de IA o Automa revela no turno `turn` (1, 2, 3...). */
   cardsPerTurn: (turn: number) => 1 | 2
-  /** Lembrete exibido durante o Conflito (Fase 3). */
-  conflictNote?: string
+  /** Bônus de Força do nível nos conflitos, para o Comandante escolhido. */
+  conflictNote?: (commanderId: string) => string | undefined
   /** Ajuste extra na preparação da partida. */
   setupNote?: string
-  /** Lembrete exibido quando o Automa revela 2 cartas. */
-  doubleNote?: string
 }
 
-/** Níveis de dificuldade — Manual do Modo Solo, seção 5. */
+/** Níveis de dificuldade — Manual do Modo Solo (Modelo 3), seção 5. */
 const DIFFICULTIES: Difficulty[] = [
   {
     id: 'iniciante',
     name: 'Iniciante',
+    label: 'Fácil',
     level: 1,
-    description: 'O Automa revela apenas 1 carta de IA por turno.',
+    description: '1 carta de IA por turno. Sem bônus base de Força nos conflitos.',
     cardsPerTurn: () => 1,
   },
   {
     id: 'padrao',
     name: 'Padrão',
+    label: 'Normal',
     level: 2,
     description:
-      'O Automa revela 1 carta de IA por turno e recebe +1 de Força fixa nos conflitos se possuir pelo menos 1 carta Expandir ativa.',
+      '1 carta de IA por turno. Genérico: +1 de Força base nos conflitos. Comandantes: ignoram o +1 base (usam apenas suas próprias habilidades passivas).',
     cardsPerTurn: () => 1,
-    conflictNote: '+1 de Força fixa se o Automa tiver pelo menos 1 carta Expandir ativa.',
+    conflictNote: (commanderId) =>
+      commanderId === 'generico' ? '+1 de Força base nos conflitos.' : undefined,
   },
   {
     id: 'veterano',
     name: 'Veterano',
+    label: 'Difícil',
     level: 3,
-    description:
-      'O Automa revela 2 cartas de IA apenas em turnos pares (média de 1,5 carta/turno), executando em planetas diferentes se possível.',
+    description: '2 cartas de IA em turnos pares (média de 1,5/turno) + bônus de combate do nível.',
     cardsPerTurn: (turn) => (turn % 2 === 0 ? 2 : 1),
-    doubleNote: 'Execute as 2 cartas em planetas diferentes, se possível.',
   },
   {
     id: 'impossivel',
     name: 'Impossível',
+    label: 'Expert',
     level: 4,
     description:
-      'O Automa revela 2 cartas de IA em todos os turnos, começa a partida com 1 avanço no primeiro planeta à esquerda e +1 de Força fixa em todos os conflitos.',
+      '2 cartas de IA em todos os turnos, inicia com 1 avanço no primeiro planeta à esquerda e +1 de Força fixa em todos os conflitos.',
     cardsPerTurn: () => 2,
-    conflictNote: '+1 de Força fixa em todos os conflitos.',
+    conflictNote: () => '+1 de Força fixa em todos os conflitos.',
     setupNote: 'O Automa começa com 1 avanço no primeiro planeta à esquerda.',
   },
 ]
@@ -266,7 +243,7 @@ const LINKS = {
   boardGameGeek: '',
 }
 
-const APP_VERSION = '1.1.0'
+const APP_VERSION = '2.0.0'
 
 /* ==========================================================================
    Estado e utilidades
@@ -476,13 +453,6 @@ const Icons = {
   ),
   close: icon(<path d="M5 5l14 14M19 5 5 19" />),
   chevron: icon(<path d="M6 9l6 6 6-6" />),
-  image: icon(
-    <>
-      <path d="M3 4h18v16H3z" />
-      <path d="M3 16l5-5 4 4 3-3 6 6" />
-    </>,
-  ),
-  hud: icon(<path d="M4 4h16v5H4zM4 12h16v3H4zM4 18h16v2H4z" />),
   github: icon(
     <path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-1-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.4-3.6 1.3a12.3 12.3 0 0 0-6.4 0C6.1 1.4 5 1.8 5 1.8a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.5 9c0 5 3 6.3 6 6.6a3 3 0 0 0-1 2.4V22" />,
   ),
@@ -638,7 +608,6 @@ function GamePage({
 }) {
   /** Índice em `turns` sendo exibido; null = o turno mais recente. */
   const [viewIndex, setViewIndex] = useState<number | null>(null)
-  const [showArt, setShowArt] = useState(false)
   const [animKey, setAnimKey] = useState(0)
 
   const total = AI_CARDS.length
@@ -775,25 +744,16 @@ function GamePage({
           <div className="stage">
             {shown ? (
               <div key={`${animKey}-${shownIdx}`} className="card-wrap is-entering">
-                <TurnPhases difficulty={difficulty} />
+                <TurnPhases difficulty={difficulty} commander={commander} />
                 {shown.cards.length === 2 && (
                   <p className="turn-note">
-                    <b>2 cartas neste turno.</b> {difficulty.doubleNote ?? ''}
+                    <b>2 cartas de IA neste turno.</b>
                   </p>
                 )}
                 <div className="turn-cards">
                   {shown.cards.map((id, i) => {
                     const card = cardById.get(id)!
-                    return showArt && card.image ? (
-                      <div key={id} className="glow--red">
-                        <div className="hud card-art">
-                          <img
-                            src={card.image}
-                            alt={`Carta de IA ${pad(card.id)}: ${card.title}`}
-                          />
-                        </div>
-                      </div>
-                    ) : (
+                    return (
                       <CardView
                         key={id}
                         card={card}
@@ -810,17 +770,6 @@ function GamePage({
                     O baralho de IA acabou neste turno e foi reembaralhado (Fase 3 — Manutenção).
                   </p>
                 )}
-                <div className="view-toggle">
-                  <button
-                    type="button"
-                    className="btn btn--ghost btn--sm"
-                    onClick={() => setShowArt((v) => !v)}
-                    aria-pressed={showArt}
-                  >
-                    {showArt ? Icons.hud : Icons.image}
-                    {showArt ? 'Ver painel HUD' : 'Ver arte da carta'}
-                  </button>
-                </div>
               </div>
             ) : (
               <EmptyStage
@@ -911,24 +860,38 @@ function DifficultyDots({ level }: { level: number }) {
 }
 
 /** Resumo das 3 fases do turno do Automa (Manual do Modo Solo, seção 2). */
-function TurnPhases({ difficulty }: { difficulty: Difficulty }) {
+function TurnPhases({ difficulty, commander }: { difficulty: Difficulty; commander: Commander }) {
+  const levelBonus = difficulty.conflictNote?.(commander.id)
   return (
     <ol className="phases" aria-label="Fases do turno do Automa">
       <li className="hud phase">
         <b>Fase 1 · Coleta</b>
-        +1 recurso por Extrair em jogo e por Expandir na área.
+        +1 recurso (o menor na trilha) por Extrair em jogo e por Expandir na área.
       </li>
       <li className="hud phase phase--active">
-        <b>Fase 2 · Ação da IA</b>
-        Planeta alvo (empate: o mais à esquerda), conversão do Comandante, ação, marcador e
-        Pressão.
+        <b>Fase 2 · Diretriz e Espelho</b>
+        Aplique a Pressão 1 vez. Em cada planeta aberto onde você baixou carta no último turno,
+        revele 1 carta de Ação para o Automa na borda da Diretriz (ou da regra do Comandante). Se
+        você não jogou, ou a Prioridade aponta para um planeta que você não usou, revele 1 lá
+        também. Avance 1 espaço em cada planeta com carta revelada.
       </li>
       <li className="hud phase">
         <b>Fase 3 · Conflito</b>
         Resolva Conflitos. Sem planeta aberto, revele um.
-        {difficulty.conflictNote && <em> Nível: {difficulty.conflictNote}</em>}
+        {levelBonus && <em> Nível: {levelBonus}</em>}
       </li>
     </ol>
+  )
+}
+
+function DirectiveTag({ directive }: { directive: Directive }) {
+  const color = DIRECTIVE_COLOR[directive]
+  return (
+    <span className="directive" style={{ '--dir': color.css } as CSSProperties}>
+      <i aria-hidden="true" />
+      {directive}
+      <small>Borda {color.name}</small>
+    </span>
   )
 }
 
@@ -946,7 +909,6 @@ function CardView({
   position?: number
   isLatest: boolean
 }) {
-  const noAlt = /^nenhuma\.?$/i.test(card.alternativeAction.trim())
   return (
     <div className="glow--red">
       <article className="hud ai-card" aria-label={`Carta de IA ${pad(card.id)}`}>
@@ -960,40 +922,34 @@ function CardView({
           </div>
         </header>
 
+        <section
+          className="hud ai-section ai-section--directive"
+          style={{ '--dir': DIRECTIVE_COLOR[card.directive].css } as CSSProperties}
+        >
+          <div className="ai-section__label">
+            <span className="step">1</span>Diretriz da Rodada
+          </div>
+          <p className="ai-section__text">
+            <DirectiveTag directive={card.directive} />
+          </p>
+        </section>
+
         <section className="hud ai-section">
           <div className="ai-section__label">
-            <span className="step">1</span>Prioridade de Planeta
+            <span className="step">2</span>Efeito Adicional
           </div>
-          <p className="ai-section__text">{card.planetPriority}</p>
-        </section>
-
-        <section className="hud hud--green ai-section ai-section--primary">
-          <div className="ai-section__label">
-            <span className="step">2</span>Ação Principal
-          </div>
-          <p className="ai-section__text">
-            <ActionText text={card.primaryAction} />
-          </p>
-        </section>
-
-        <section className="hud ai-section ai-section--alt">
-          <div className="ai-section__label">
-            <span className="step">3</span>Ação Alternativa
-          </div>
-          <p className="ai-section__text">
-            {noAlt ? card.alternativeAction : <ActionText text={card.alternativeAction} />}
-          </p>
+          <p className="ai-section__text">{card.effect || 'Nenhum.'}</p>
         </section>
 
         <section className="hud ai-section ai-section--pressure">
           <div className="ai-section__label">
-            <span className="step">4</span>Pressão
+            <span className="step">3</span>Pressão
           </div>
           <p className="ai-section__text">{card.pressure}</p>
         </section>
 
         <footer className="ai-card__foot">
-          <span>{position ? `Carta ${position} de 2` : 'Protocolo Asteria'}</span>
+          <span>{position ? `Carta ${position} de 2` : 'Protocolo Asteria · Modelo 3'}</span>
           <span>{isLatest ? `Turno ${turn}` : `Turno ${turn} · revisão`}</span>
         </footer>
       </article>
@@ -1018,11 +974,12 @@ function EmptyStage({
       <h3>Preparação do Automa</h3>
       <ul className="setup-list">
         <li>Abra 2 planetas no centro da mesa.</li>
-        <li>Coloque os 3 marcadores de Expansão da facção oposta à frente do Automa.</li>
+        <li>Posicione os 3 marcadores de Expansão da facção oposta para o Automa.</li>
         <li>
           Carta de Recursos do Automa em 2 Energia / 2 Minério, salvo ajuste do Comandante.
         </li>
         <li>Crie ao lado a Reserva de Planetas do Automa.</li>
+        <li>O Automa revela cartas do mesmo Baralho de Ação do jogo base, sem mão própria.</li>
         {setupNotes.map((n) => (
           <li key={n} className="setup-list__extra">
             {n}
@@ -1030,8 +987,8 @@ function EmptyStage({
         ))}
       </ul>
       <p>
-        Comandante: <b>{commander.name}</b>. O baralho de IA já está embaralhado. Você joga
-        primeiro; depois revele o turno do Automa.
+        Comandante: <b>{commander.name}</b>. O baralho de IA já está embaralhado. O Automa
+        espelha o seu último turno: jogue o seu turno antes de revelar o dele.
       </p>
       <button type="button" className="btn btn--xl" onClick={onDraw}>
         {Icons.draw}
@@ -1138,13 +1095,6 @@ function SetupModal({
                   checked={commanderId === c.id}
                   onChange={() => setCommanderId(c.id)}
                 />
-                {c.image ? (
-                  <img className="option__thumb" src={c.image} alt="" />
-                ) : (
-                  <span className="option__thumb option__thumb--blank" aria-hidden="true">
-                    <AsteriaMark />
-                  </span>
-                )}
                 <span className="option__title">{c.name}</span>
                 <span className="option__meta">{c.archetype}</span>
                 <span className="option__desc">
@@ -1247,18 +1197,27 @@ const VICTORIES = [
   {
     name: 'Vitória de Exploração',
     points: 2,
-    how: 'Há 3 planetas abertos na mesa e o Automa acumula 3 planetas na Reserva dele.',
+    how: 'Há 3 planetas abertos na mesa e o Automa acumula 3 planetas na Reserva.',
   },
   {
     name: 'Vitória Tecnológica',
     points: 2,
-    how: 'Possui 3 cartas de Expandir em sua área de jogo (4 para Lyra-9) e 1 carta ativa em cada planeta aberto.',
+    how: 'Possui 3 cartas de Expandir na área (4 para Lyra-9) e 1 carta ativa em cada planeta aberto.',
   },
   {
     name: 'Vitória Econômica',
     points: 1,
-    how: 'Alcança 9 Energia e 9 Minério na sua Carta de Recursos. Ao marcar o ponto, zera ambos os marcadores (ignora o requisito de cartas na mão).',
+    how: 'Alcança 9 Energia e 9 Minério. Ao marcar o ponto, zera ambos os marcadores.',
   },
+]
+
+/** Manual do Modo Solo (Modelo 3), seção 8: vitórias do Automa em 5.000 partidas por perfil. */
+const BALANCE = [
+  { commander: 'Genérico', rates: ['18,5%', '46,9%', '51,1%'] },
+  { commander: 'Valerius Vex', rates: ['31,9%', '44,3%', '66,9%'] },
+  { commander: 'Kairos Solis', rates: ['28,2%', '~46–48%', '65,2%'] },
+  { commander: 'Lyra-9', rates: ['26,4%', '41,5%', '64,2%'] },
+  { commander: 'Magnus Vantage', rates: ['31,3%', '~48–50%', '66,8%'] },
 ]
 
 function RulesPage() {
@@ -1266,7 +1225,7 @@ function RulesPage() {
     <section className="page page--narrow" aria-labelledby="rules-title">
       <div className="page-head">
         <div>
-          <span className="eyebrow">Manual do Modo Solo</span>
+          <span className="eyebrow">Manual do Modo Solo · Modelo 3 (Ação Espelho)</span>
           <h2 id="rules-title">Regras do Bot</h2>
         </div>
         <a className="btn btn--ghost btn--sm" href={manualSoloUrl} target="_blank" rel="noreferrer">
@@ -1276,10 +1235,10 @@ function RulesPage() {
       </div>
 
       <p className="rules__intro">
-        O Protocolo Asteria é um modo solo com um baralho de IA enxuto e Comandantes com
-        personalidades diferentes. O Automa <b>não possui mão oculta</b>, <b>não paga custos</b> de
-        cartas e <b>não lê o texto das bordas</b> das cartas de Ação. Ele age por Prioridade de
-        Planeta, Ação Principal ou Alternativa e efeitos de Pressão.
+        No Modelo 3, o Automa <b>espelha a sua presença</b> nos planetas usando o próprio{' '}
+        <b>Baralho de Ação</b> do jogo base, sem mão oculta nem pagamento de custos. A Carta de IA
+        é o diretor tático da rodada: define qual <b>borda</b> das cartas será ativada (a{' '}
+        <b>Diretriz</b>) e aplica um efeito de <b>Pressão</b>.
       </p>
 
       <div className="rules">
@@ -1288,20 +1247,20 @@ function RulesPage() {
           <ol>
             <li>
               <b>Mesa base.</b> Embaralhe os baralhos de Planetas e de Ação. Abra 2 planetas no
-              centro da mesa, sorteando o lado voltado para cada jogador.
+              centro da mesa.
             </li>
             <li>
               <b>Jogador.</b> Escolha sua facção e pegue a mão inicial (3 cartas de Ação + 1 carta
               de Planeta), a Carta de Recursos em 2 Energia / 2 Minério, a Carta de Objetivo e os
-              marcadores de Expansão e Objetivo.
+              seus marcadores.
             </li>
             <li>
-              <b>Automa.</b> Coloque à frente dele os 3 marcadores de Expansão da facção oposta e a
-              Carta de Recursos em 2/2, salvo ajuste do Comandante. Crie ao lado a{' '}
-              <b>Reserva de Planetas do Automa</b>.
+              <b>Automa.</b> Posicione os 3 marcadores de Expansão da facção oposta e a Carta de
+              Recursos em 2/2, salvo ajuste do Comandante. Crie ao lado a{' '}
+              <b>Reserva de Planetas</b>.
             </li>
             <li>
-              <b>Baralho do Automa.</b> Escolha 1 Comandante (ou jogue com o Genérico) e
+              <b>Baralho do Automa.</b> Escolha 1 Comandante (ou jogue no modo Genérico) e
               embaralhe as {AI_CARDS.length} cartas de IA. O app faz isso por você.
             </li>
           </ol>
@@ -1313,7 +1272,7 @@ function RulesPage() {
               <b>Fase 1 · Coleta</b>Recursos do Automa.
             </div>
             <div className="hud flow__step">
-              <b>Fase 2 · Ação da IA</b>Revele e execute.
+              <b>Fase 2 · Diretriz</b>Ação Espelho.
             </div>
             <div className="hud hud--red flow__step is-red">
               <b>Fase 3 · Conflito</b>Conflito e manutenção.
@@ -1321,34 +1280,38 @@ function RulesPage() {
           </div>
           <ol>
             <li>
-              <b>Coleta.</b> O Automa ganha +1 recurso (Energia ou Minério, alternando ou
-              priorizando o menor valor na trilha) para cada carta Extrair dele em jogo e para
-              cada carta Expandir na sua área de jogo.
+              <b>Coleta.</b> O Automa ganha +1 recurso (priorizando o menor valor na trilha) para
+              cada carta Extrair dele em jogo e para cada carta Expandir na sua área de jogo.
             </li>
             <li>
-              <b>Ação da IA.</b> Toque em <b>Próxima Carta</b> (2 cartas no Veterano em turnos
-              pares e no Impossível em todos os turnos).
+              <b>Diretriz e Espelhamento (Ação Espelho).</b> Toque em <b>Próxima Carta</b> (ou{' '}
+              <b>Próximas 2 Cartas</b>) para revelar a carta de IA (no
+              Veterano, 2 cartas apenas em turnos pares; no Impossível, 2 cartas em todos os
+              turnos).
               <ul>
                 <li>
-                  Escolha o planeta alvo pela <b>Prioridade de Planeta</b> da carta. Em caso de
-                  empate, use o planeta mais à esquerda.
+                  Identifique a <b>Diretriz da Rodada</b> (Extrair, Expandir, Explorar ou
+                  Exterminar) e aplique o efeito de <b>Pressão</b> apenas uma vez.
                 </li>
                 <li>
-                  Verifique se a regra de conversão do Comandante se aplica. Senão, execute a{' '}
-                  <b>Ação Principal</b> (ou a <b>Ação Alternativa</b> se a principal não puder ser
-                  feita).
+                  Em cada planeta aberto onde você baixou carta no seu último turno, revele 1 carta
+                  do topo do Baralho de Ação para o Automa e posicione-a no lado correspondente à
+                  Diretriz (ou à regra do Comandante).
                 </li>
                 <li>
-                  Coloque ou avance o marcador de Expansão do Automa no planeta escolhido. O bot
-                  ignora os recursos impressos nos espaços do planeta.
+                  Se você não jogou em nenhum planeta, ou se a Prioridade da Carta de IA apontar
+                  para um planeta que você não usou, o Automa revela 1 carta lá também.
                 </li>
-                <li>Se a condição de <b>Pressão</b> for cumprida, aplique o efeito na hora.</li>
+                <li>
+                  O Automa avança 1 espaço em cada planeta onde revelou carta. Ignore os custos e os
+                  textos das bordas: use apenas o ícone de cor e o valor de Força (naves).
+                </li>
               </ul>
             </li>
             <li>
-              <b>Conflito e Manutenção.</b> Se o marcador do Automa encontrar o seu num planeta,
-              resolva o Conflito na hora. No fim, se não houver planeta aberto, revele um novo. Se
-              o Baralho de IA acabar, embaralhe as cartas usadas para formar um novo.
+              <b>Conflito e Manutenção.</b> Se os marcadores se encontrarem num planeta, resolva o
+              Conflito na hora. No fim, se não houver planetas abertos, revele um novo do baralho.
+              Se o Baralho de IA acabar, embaralhe os descartes.
             </li>
           </ol>
         </RuleSection>
@@ -1357,36 +1320,37 @@ function RulesPage() {
           <ul>
             <li>
               <b>Sua Força:</b> soma normal das suas cartas ativadas no planeta, mais efeitos,
-              mais (opcional) 1 carta de Planeta da sua mão.
+              mais (opcional) 1 carta de Planeta da mão.
             </li>
             <li>
-              <b>Força do Automa:</b> soma das naves das cartas do Automa naquele planeta, mais os
-              bônus temporários da carta de IA, mais os bônus passivos do Comandante e do nível.
+              <b>Força do Automa:</b> soma do valor real de naves das bordas ativadas nas cartas
+              dele naquele planeta, mais o bônus da Diretriz, do Comandante e da dificuldade (se
+              houver).
             </li>
             <li>
-              <b>Blefe do Bot:</b> se o Automa tiver cartas na Reserva de Planetas, ele descarta 1
-              e soma a força dela. Se não tiver, vire o topo do Baralho de Planetas, some o valor
-              de ataque e descarte a carta.
+              <b>Blefe do Bot:</b> se houver cartas na Reserva de Planetas, o Automa descarta 1 e
+              soma a força dela. Se não houver, vira e descarta o topo do Baralho de Planetas,
+              somando o valor de ataque.
             </li>
             <li>
-              <b>Desempate e pós-conflito:</b> no empate, vence quem iniciou o conflito na rodada.
-              O vencedor domina o planeta para sua área de jogo. Os dois guardam suas cartas
-              Expandir (limite de 3 na área, ou 4 para Lyra-9).
+              <b>Desempate e pós-conflito:</b> no empate, vence quem iniciou o conflito. O vencedor
+              domina o planeta e os dois guardam suas cartas Expandir (limite de 3 na área, ou 4
+              para Lyra-9).
             </li>
           </ul>
         </RuleSection>
 
-        <RuleSection idx={4} title="Condições de Vitória">
+        <RuleSection idx={4} title="Condições de Vitória do Automa">
           <p>
-            Você vence imediatamente ao somar <b>3 pontos</b> na Carta de Objetivo, como no jogo
-            base. O Automa vence ao somar 3 pontos por qualquer combinação destes caminhos:
+            Você vence ao somar <b>3 pontos</b> na Carta de Objetivo. O Automa vence ao somar 3
+            pontos combinando estes caminhos:
           </p>
           <table>
             <thead>
               <tr>
                 <th>Conquista</th>
                 <th>Pts</th>
-                <th>Como o Automa cumpre</th>
+                <th>Requisito para o Automa</th>
               </tr>
             </thead>
             <tbody>
@@ -1415,7 +1379,7 @@ function RulesPage() {
               {DIFFICULTIES.map((d) => (
                 <tr key={d.id}>
                   <td>
-                    <b>{d.name}</b>
+                    <b>{d.name}</b> ({d.label})
                     <DifficultyDots level={d.level} />
                   </td>
                   <td>{d.description}</td>
@@ -1425,11 +1389,11 @@ function RulesPage() {
           </table>
         </RuleSection>
 
-        <RuleSection idx={6} title="Comandantes">
+        <RuleSection idx={6} title="Comandantes Equiparados">
           <p>
-            Cada Comandante tem um <b>Foco</b> (caminho de vitória), uma <b>Regra Passiva</b>{' '}
-            sempre ativa e <b>Decisões de Prioridade</b> que alteram a leitura das cartas de IA.
-            O texto abaixo segue as cartas impressas.
+            Os 4 Comandantes foram calibrados para a mesma faixa de dificuldade. Cada um tem um{' '}
+            <b>Foco</b> (caminho de vitória), uma <b>Regra Passiva</b> sempre ativa e{' '}
+            <b>Decisões de Prioridade</b>. O texto abaixo segue as cartas de Comandante.
           </p>
           <table>
             <thead>
@@ -1456,11 +1420,37 @@ function RulesPage() {
           </table>
         </RuleSection>
 
-        <RuleSection idx={7} title="Baralho de IA">
+        <RuleSection idx={7} title="Baralho de IA (Diretrizes)">
+          <table>
+            <thead>
+              <tr>
+                <th>Carta de IA</th>
+                <th>Efeito adicional e Pressão</th>
+              </tr>
+            </thead>
+            <tbody>
+              {AI_CARDS.map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    <b>
+                      {pad(c.id)} · {c.title}
+                    </b>
+                    <br />
+                    Borda {c.directive.charAt(0) + c.directive.slice(1).toLowerCase()} (
+                    {DIRECTIVE_COLOR[c.directive].name})
+                  </td>
+                  <td>
+                    {c.effect && `${c.effect} `}
+                    <b>Pressão:</b> {c.pressure}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <ul>
             <li>
-              O baralho tem {AI_CARDS.length} cartas (01 a {pad(AI_CARDS.length)}). O app revela
-              sem repetição até o baralho acabar e então reembaralha sozinho (Fase 3).
+              O app revela as cartas sem repetição até o baralho acabar e então reembaralha sozinho
+              (Fase 3).
             </li>
             <li>
               Se o turno pedir 2 cartas e só restar 1, o app revela a última, reembaralha as
@@ -1473,7 +1463,42 @@ function RulesPage() {
           </ul>
         </RuleSection>
 
-        <RuleSection idx={8} title="Regras da Casa">
+        <RuleSection idx={8} title="Referência de Balanceamento">
+          <p>
+            Vitórias do Automa em simulações Monte Carlo contra um jogador atuando em todos os
+            planetas abertos (5.000 partidas por perfil):
+          </p>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Comandante</th>
+                  <th>Iniciante (Fácil)</th>
+                  <th>Padrão (Normal)*</th>
+                  <th>Veterano (Difícil)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BALANCE.map((b) => (
+                  <tr key={b.commander}>
+                    <td>
+                      <b>{b.commander}</b>
+                    </td>
+                    {b.rates.map((r, i) => (
+                      <td key={i}>{r}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted">
+            * No Padrão, apenas o Genérico recebe o +1 de Força base. Os 4 Comandantes usam só as
+            suas habilidades passivas.
+          </p>
+        </RuleSection>
+
+        <RuleSection idx={9} title="Regras da Casa">
           <Placeholder>Espaço reservado: cole aqui as suas regras da casa.</Placeholder>
         </RuleSection>
       </div>

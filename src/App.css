@@ -641,16 +641,45 @@ a {
   letter-spacing: 0.04em;
 }
 
-.ai-section--primary .ai-section__label {
-  color: var(--green);
+.ai-section--directive {
+  --edge: var(--dir);
 }
 
-.ai-section--primary .step {
-  background: var(--green);
+.ai-section--directive .ai-section__label {
+  color: var(--dir);
 }
 
-.ai-section--alt .ai-section__label {
-  color: var(--cyan);
+.ai-section--directive .step {
+  background: var(--dir);
+}
+
+.directive {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: var(--dir);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--dir) 55%, transparent);
+}
+
+.directive i {
+  width: 16px;
+  height: 16px;
+  background: var(--dir);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px var(--dir);
+}
+
+.directive small {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-shadow: none;
 }
 
 .ai-section--pressure {
@@ -678,19 +707,6 @@ a {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-dim);
-}
-
-.card-art {
-  --c: 22px;
-  --edge: rgba(255, 77, 77, 0.55);
-  padding: 6px;
-}
-
-.card-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  clip-path: inherit;
 }
 
 /* Turno: fases e cartas */
@@ -756,12 +772,6 @@ a {
   display: flex;
   flex-direction: column;
   gap: 18px;
-}
-
-.view-toggle {
-  display: flex;
-  justify-content: center;
-  margin-top: 14px;
 }
 
 /* Estado vazio / baralho esgotado */
@@ -1113,30 +1123,6 @@ a {
 .option__desc {
   font-size: 0.92rem;
   color: var(--text-dim);
-}
-
-.option__thumb {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: top;
-  margin-bottom: 6px;
-  opacity: 0.85;
-}
-
-.option__thumb--blank {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle, rgba(60, 224, 255, 0.12), transparent 70%),
-    rgba(6, 16, 24, 0.8);
-  color: var(--red);
-}
-
-.option__thumb--blank svg {
-  width: 44%;
-  height: 44%;
-  filter: drop-shadow(0 0 8px rgba(255, 77, 77, 0.5));
 }
 
 .modal__foot {
@@ -1492,4 +1478,8 @@ a {
   .flow {
     grid-template-columns: 1fr;
   }
+}
+
+.table-scroll {
+  overflow-x: auto;
 }
