@@ -4,6 +4,10 @@ Monte Carlo simulation of the Protocolo Asteria solo mode. It produced the balan
 
 Requires Python 3.12, standard library only. Run from this folder.
 
+## Background
+
+The first model (Modelo 1) used a random card pool, not the real deck. With the original AI cards the skilled human won 89–100% of games on Iniciante and Padrão, 70–91% on Veterano and 25–50% on Impossível. The human raced Econômica + Exploração (or Exploração + Tecnológica), the Automa had no way to stop it, and it rarely scored anything but Militar. That led to Modelo 3 (Ação Espelho), then to transcribing the real cards, then to the levers in `merged.py`. The new Pressões on AI cards 02, 03, 07 and 08 target the same race: they strip Planet cards from your hand.
+
 ## Reproduce the final balance
 
 ```bash
