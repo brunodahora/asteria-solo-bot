@@ -1,4 +1,5 @@
-"""Write src/assets/cartas_solo.md: the text printed on every solo-mode card.
+"""Write src/assets/cartas_solo.md (the text printed on every solo-mode card) and
+src/assets/nano_banana_prompts.txt (ready-to-paste image prompts, one per card).
 
 Reads src/assets/nano_banana_cards.json, so the reference always matches the card art prompts.
 Usage: python3 sim/build_cards_md.py
@@ -67,4 +68,27 @@ for c in cmd:
 
 path = os.path.join(ASSETS, "cartas_solo.md")
 open(path, "w", encoding="utf-8").write("\n".join(out).rstrip() + "\n")
+print(path)
+
+# Ready-to-paste Nano Banana prompts, one per card.
+doc = json.load(open(os.path.join(ASSETS, "nano_banana_cards.json"), encoding="utf-8"))
+lines = [
+    "PROTOCOLO ASTERIA — Prompts para o Nano Banana (Gemini)",
+    "",
+    "Gerado por sim/build_cards_md.py a partir de src/assets/nano_banana_cards.json. Não edite à mão.",
+    "",
+    "Como usar: na conta do Gemini onde o estilo @painel_tatico_scifi está salvo, envie primeiro as",
+    "instruções gerais (opcional) e depois 1 prompt por mensagem. Salve cada imagem com o nome indicado.",
+    "Confira o texto de cada imagem com src/assets/cartas_solo.md antes de usar.",
+    "",
+    "=" * 72,
+    "INSTRUÇÕES GERAIS (opcional, envie uma vez no início)",
+    "=" * 72,
+    doc["global_instructions"],
+    "",
+]
+for n, c in enumerate(doc["cards"], 1):
+    lines += ["=" * 72, f"{n:02d}/{len(doc['cards'])} — {c['title']} — salvar como: {c['file_name']}", "=" * 72, c["prompt"], ""]
+path = os.path.join(ASSETS, "nano_banana_prompts.txt")
+open(path, "w", encoding="utf-8").write("\n".join(lines).rstrip() + "\n")
 print(path)

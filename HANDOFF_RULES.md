@@ -20,6 +20,7 @@ The solo mode is done and balanced. The manual, the card files and the app all m
 | `src/assets/manual_solo_v2.pdf` | PDF of the manual; the app links it. | No. Rebuild it. |
 | `src/assets/nano_banana_cards.json` | Printed text and Nano Banana image prompts for the 13 cards (style `@painel_tatico_scifi`, saved in Nano Banana). | Yes, by hand. Card text must match manual section 10 word for word, in both the `panels` and the `prompt`. |
 | `src/assets/cartas_solo.md` | Printed card text as a readable reference. | No. Generated from the JSON. |
+| `src/assets/nano_banana_prompts.txt` | The 13 image prompts, ready to paste into Gemini one per message. | No. Generated from the JSON. |
 | `src/assets/balanceamento_solo.md` | Maintainer notes: targets, results, history, simulation limits. Not for players. | Yes, after a new simulation run. |
 | `src/assets/asteria_cards.json` | The base game's 38 Action and 14 Planet cards, transcribed from photos. | Only to fix a transcription error. |
 | `src/App.tsx` | Companion app. Rule text is copied from the manual into `AI_CARDS`, `COMMANDERS`, `DIFFICULTIES`, `VICTORIES`, `BALANCE` and the rules page. | Yes, after the manual. |
@@ -33,7 +34,7 @@ Where files disagree: manual > card JSON > app > everything else.
 ## How to change a rule
 
 1. Edit `src/assets/manual_solo_v2.md`. Keep it player-facing: no version labels, no design notes, no simulation numbers.
-2. If the rule is on a card, edit the same text in `src/assets/nano_banana_cards.json` (`panels` and `prompt`), then regenerate the card reference:
+2. If the rule is on a card, edit the same text in `src/assets/nano_banana_cards.json` (`panels` and `prompt`), then regenerate the card reference and the prompts file:
    ```bash
    python3 sim/build_cards_md.py
    ```
