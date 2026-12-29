@@ -28,10 +28,10 @@ cmd = [c for c in cards if not c["id"].startswith("ia_")]
 out = [
     "# Protocolo Asteria — Cartas do Modo Solo",
     "",
-    "Texto impresso nas 8 Cartas de IA, nas 4 Cartas de Comandante e na carta do Modo Genérico. "
+    "Texto impresso nas 8 Cartas de Ordem, nas 4 Cartas de Comandante e na carta do Modo Genérico. "
     "As regras completas estão no manual do modo solo.",
     "",
-    "## Cartas de IA",
+    "## Cartas de Ordem",
     "",
     "| Nº | Carta | Diretriz | Efeito Adicional | Pressão | Exceções |",
     "| :---: | :--- | :--- | :--- | :--- | :--- |",

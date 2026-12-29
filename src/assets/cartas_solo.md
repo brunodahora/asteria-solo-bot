@@ -1,19 +1,19 @@
 # Protocolo Asteria — Cartas do Modo Solo
 
-Texto impresso nas 8 Cartas de IA, nas 4 Cartas de Comandante e na carta do Modo Genérico. As regras completas estão no manual do modo solo.
+Texto impresso nas 8 Cartas de Ordem, nas 4 Cartas de Comandante e na carta do Modo Genérico. As regras completas estão no manual do modo solo.
 
-## Cartas de IA
+## Cartas de Ordem
 
 | Nº | Carta | Diretriz | Efeito Adicional | Pressão | Exceções |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 01 | Expansão Agressiva | Expandir (Verde) | Se o Automa já tiver 3 Expandir na área (Lyra-9: 4), gira as novas cartas deste turno para Exterminar. | Se você estiver a 1 espaço de um Conflito, perde 1 recurso. | — |
-| 02 | Coleta Sistemática | Extrair (Azul) | O Automa ganha +1 Energia e +1 Minério (1 vez por turno). | Se você tiver 2 ou mais cartas de Planeta na mão, descarte 1 delas (a de menor Força; empate: você escolhe). | Vale em todos os níveis |
-| 03 | Sondagem Orbital | Explorar (Roxo) | Abre 1 Planeta além das cartas reveladas (ou manda 1 do Baralho de Planetas para a Reserva do Automa, se já houver 3 abertos). | Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele. | Não vale no Iniciante |
-| 04 | Cerco de Combate | Exterminar (Vermelho) | +1 de Força para o Automa no Planeta Prioritário até o próximo Conflito ali. | Você descarta 1 carta de Ação OU perde 2 recursos. | — |
-| 05 | Manobra de Engenharia | Expandir (Verde) | Sem efeito adicional. | O Automa ganha +1 de Força em todos os Conflitos neste turno. | — |
-| 06 | Invasão em Massa | Exterminar (Vermelho) | Se for o 1º marcador no planeta alvo (o Planeta Prioritário), o Automa avança 2 espaços no lugar do avanço normal. | Você perde 1 Minério se tiver 3+ na trilha. | — |
-| 07 | Exploração Profunda | Explorar (Roxo) | Sem efeito adicional. | Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele. | Não vale no Iniciante. Valerius Vex ignora esta Pressão |
-| 08 | Mobilização Total | Extrair (Azul) | O Automa ganha +2 no recurso mais baixo e +1 no mais alto (1 vez por turno). | Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele. | Não vale no Iniciante |
+| 01 | Expansão Agressiva | Expandir (Verde) | Se a Armada já tiver 3 Expandir na área (Lyra-9: 4), gira as novas cartas deste turno para Exterminar. | Se você estiver a 1 espaço de um Conflito, perde 1 recurso. | — |
+| 02 | Coleta Sistemática | Extrair (Azul) | A Armada ganha +1 Energia e +1 Minério (1 vez por turno). | Se você tiver 2 ou mais cartas de Planeta na mão, descarte 1 delas (a de menor Força; empate: você escolhe). | Vale em todos os níveis |
+| 03 | Sondagem Orbital | Explorar (Roxo) | Abre 1 Planeta além das cartas reveladas (ou manda 1 do Baralho de Planetas para a Reserva da Armada, se já houver 3 abertos). | Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela. | Não vale no Iniciante |
+| 04 | Cerco de Combate | Exterminar (Vermelho) | +1 de Força para a Armada no Planeta Prioritário até o próximo Conflito ali. | Você descarta 1 carta de Ação OU perde 2 recursos. | — |
+| 05 | Manobra de Engenharia | Expandir (Verde) | Sem efeito adicional. | A Armada ganha +1 de Força em todos os Conflitos neste turno. | — |
+| 06 | Invasão em Massa | Exterminar (Vermelho) | Se for o 1º marcador no planeta alvo (o Planeta Prioritário), a Armada avança 2 espaços no lugar do avanço normal. | Você perde 1 Minério se tiver 3+ na trilha. | — |
+| 07 | Exploração Profunda | Explorar (Roxo) | Sem efeito adicional. | Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela. | Não vale no Iniciante. Valerius Vex ignora esta Pressão |
+| 08 | Mobilização Total | Extrair (Azul) | A Armada ganha +2 no recurso mais baixo e +1 no mais alto (1 vez por turno). | Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela. | Não vale no Iniciante |
 
 ## Comandantes e Modo Genérico
 
@@ -28,7 +28,7 @@ Texto impresso nas 8 Cartas de IA, nas 4 Cartas de Comandante e na carta do Modo
 **Decisões de Prioridade:**
 
 - Prioriza o planeta aberto mais próximo de Conflito (empate: mais à esquerda).
-- O efeito adicional e a Pressão da Carta de IA continuam valendo. Exceção: ignora a Pressão da Carta de IA 07.
+- O efeito adicional e a Pressão da Carta de Ordem continuam valendo. Exceção: ignora a Pressão da Carta de Ordem 07.
 
 ### Kairos Solis
 
@@ -53,7 +53,7 @@ Texto impresso nas 8 Cartas de IA, nas 4 Cartas de Comandante e na carta do Modo
 
 **Decisões de Prioridade:**
 
-- Prioriza planeta sem carta Expandir do Automa.
+- Prioriza planeta sem carta Expandir da Armada.
 - Se a Diretriz for Extrair e Lyra-9 não tiver nenhuma carta Expandir na área: converte em Expandir.
 
 ### Magnus Vantage
@@ -81,7 +81,7 @@ Texto impresso nas 8 Cartas de IA, nas 4 Cartas de Comandante e na carta do Modo
 
 **Níveis de dificuldade:**
 
-- Iniciante: 1 carta de IA por turno. Sem bônus base (o +3 continua valendo). Ignore as Pressões das Cartas de IA 03, 07 e 08.
-- Padrão: 1 carta de IA por turno.
-- Veterano: 2 cartas de IA em turnos pares (a 2ª age no Planeta Prioritário) e +1 de Força.
-- Impossível: 2 cartas de IA por turno, marcador no 1º espaço do planeta mais à esquerda, +1 de Força. O Automa joga primeiro.
+- Iniciante: 1 Carta de Ordem por turno. Sem bônus base (o +3 continua valendo). Ignore as Pressões das Cartas de Ordem 03, 07 e 08.
+- Padrão: 1 Carta de Ordem por turno.
+- Veterano: 2 Cartas de Ordem em turnos pares (a 2ª age no Planeta Prioritário) e +1 de Força.
+- Impossível: 2 Cartas de Ordem por turno, marcador no 1º espaço do planeta mais à esquerda, +1 de Força. A Armada joga primeiro.

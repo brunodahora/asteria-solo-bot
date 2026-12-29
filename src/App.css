@@ -814,8 +814,8 @@ a {
 
 .setup-list {
   margin: 0;
-  padding-left: 1.2em;
-  max-width: 46ch;
+  padding-left: 1.4em;
+  max-width: 56ch;
   text-align: left;
   color: var(--text);
 }
@@ -974,11 +974,13 @@ a {
 }
 
 .commander-mini p,
+.commander-mini ul,
 .commander-mini ol {
   margin: 0;
   font-size: 0.98rem;
 }
 
+.commander-mini ul,
 .commander-mini ol {
   padding-left: 20px;
   display: flex;
@@ -1145,6 +1147,10 @@ a {
   color: var(--text-dim);
 }
 
+.rules__intro p {
+  margin: 0 0 8px;
+}
+
 .page--narrow {
   max-width: 900px;
   margin: 0 auto;
@@ -1205,6 +1211,34 @@ a {
 .rule__body ul {
   padding-left: 22px;
   margin: 0 0 10px;
+}
+
+.rule__body h4 {
+  margin: 16px 0 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+
+.rule__body h4:first-child {
+  margin-top: 0;
+}
+
+.faq {
+  margin: 0;
+}
+
+.faq > div + div {
+  margin-top: 12px;
+}
+
+.faq dt {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.faq dd {
+  margin: 2px 0 0;
 }
 
 .rule__body table {

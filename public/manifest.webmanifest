@@ -1,7 +1,7 @@
 {
   "name": "Protocolo Asteria · Companheiro Solo",
   "short_name": "Asteria Solo",
-  "description": "Companheiro solo (Automa) para Protocolo Asteria",
+  "description": "Companheiro solo (Armada) para Protocolo Asteria",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",

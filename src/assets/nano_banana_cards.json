@@ -9,7 +9,7 @@
       "file_name": "ia_01.png",
       "type": "ai_card",
       "title": "EXPANSÃO AGRESSIVA",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 01/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 01/08",
       "icon": "four arrows bursting outward from a central point, glowing green",
       "panels": [
         {
@@ -20,7 +20,7 @@
         {
           "label": "EFEITO ADICIONAL",
           "color": "cyan",
-          "text": "Se o Automa já tiver 3 Expandir na área (Lyra-9: 4), gira as novas cartas deste turno para Exterminar."
+          "text": "Se a Armada já tiver 3 Expandir na área (Lyra-9: 4), gira as novas cartas deste turno para Exterminar."
         },
         {
           "label": "PRESSÃO",
@@ -28,14 +28,14 @@
           "text": "Se você estiver a 1 espaço de um Conflito, perde 1 recurso."
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, four arrows bursting outward from a central point, glowing green. Title block: title “EXPANSÃO AGRESSIVA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 01/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (green glow): label “DIRETRIZ”, body text “EXPANDIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Se o Automa já tiver 3 Expandir na área (Lyra-9: 4), gira as novas cartas deste turno para Exterminar.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Se você estiver a 1 espaço de um Conflito, perde 1 recurso.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, four arrows bursting outward from a central point, glowing green. Title block: title “EXPANSÃO AGRESSIVA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 01/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (green glow): label “DIRETRIZ”, body text “EXPANDIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Se a Armada já tiver 3 Expandir na área (Lyra-9: 4), gira as novas cartas deste turno para Exterminar.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Se você estiver a 1 espaço de um Conflito, perde 1 recurso.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_02",
       "file_name": "ia_02.png",
       "type": "ai_card",
       "title": "COLETA SISTEMÁTICA",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 02/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 02/08",
       "icon": "mining drill over an energy crystal, glowing blue",
       "panels": [
         {
@@ -46,7 +46,7 @@
         {
           "label": "EFEITO ADICIONAL",
           "color": "cyan",
-          "text": "O Automa ganha +1 Energia e +1 Minério (1 vez por turno)."
+          "text": "A Armada ganha +1 Energia e +1 Minério (1 vez por turno)."
         },
         {
           "label": "PRESSÃO",
@@ -54,14 +54,14 @@
           "text": "Se você tiver 2 ou mais cartas de Planeta na mão, descarte 1 delas (a de menor Força; empate: você escolhe)."
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, mining drill over an energy crystal, glowing blue. Title block: title “COLETA SISTEMÁTICA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 02/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (blue glow): label “DIRETRIZ”, body text “EXTRAIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “O Automa ganha +1 Energia e +1 Minério (1 vez por turno).”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, descarte 1 delas (a de menor Força; empate: você escolhe).”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, mining drill over an energy crystal, glowing blue. Title block: title “COLETA SISTEMÁTICA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 02/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (blue glow): label “DIRETRIZ”, body text “EXTRAIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “A Armada ganha +1 Energia e +1 Minério (1 vez por turno).”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, descarte 1 delas (a de menor Força; empate: você escolhe).”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_03",
       "file_name": "ia_03.png",
       "type": "ai_card",
       "title": "SONDAGEM ORBITAL",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 03/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 03/08",
       "icon": "satellite orbiting a small planet with radar waves, glowing purple",
       "panels": [
         {
@@ -72,23 +72,23 @@
         {
           "label": "EFEITO ADICIONAL",
           "color": "cyan",
-          "text": "Abre 1 Planeta além das cartas reveladas (ou manda 1 do Baralho de Planetas para a Reserva do Automa, se já houver 3 abertos)."
+          "text": "Abre 1 Planeta além das cartas reveladas (ou manda 1 do Baralho de Planetas para a Reserva da Armada, se já houver 3 abertos)."
         },
         {
           "label": "PRESSÃO",
           "color": "orange",
-          "text": "Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele.",
+          "text": "Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela.",
           "tag": "NÃO VALE NO INICIANTE"
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, satellite orbiting a small planet with radar waves, glowing purple. Title block: title “SONDAGEM ORBITAL” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 03/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (purple glow): label “DIRETRIZ”, body text “EXPLORAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Abre 1 Planeta além das cartas reveladas (ou manda 1 do Baralho de Planetas para a Reserva do Automa, se já houver 3 abertos).”. Panel 3 (red-orange glow): label “PRESSÃO”, with a small warning badge at its top right reading “NÃO VALE NO INICIANTE”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, satellite orbiting a small planet with radar waves, glowing purple. Title block: title “SONDAGEM ORBITAL” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 03/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (purple glow): label “DIRETRIZ”, body text “EXPLORAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Abre 1 Planeta além das cartas reveladas (ou manda 1 do Baralho de Planetas para a Reserva da Armada, se já houver 3 abertos).”. Panel 3 (red-orange glow): label “PRESSÃO”, with a small warning badge at its top right reading “NÃO VALE NO INICIANTE”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_04",
       "file_name": "ia_04.png",
       "type": "ai_card",
       "title": "CERCO DE COMBATE",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 04/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 04/08",
       "icon": "targeting crosshair locked on a planet, glowing red",
       "panels": [
         {
@@ -99,7 +99,7 @@
         {
           "label": "EFEITO ADICIONAL",
           "color": "cyan",
-          "text": "+1 de Força para o Automa no Planeta Prioritário até o próximo Conflito ali."
+          "text": "+1 de Força para a Armada no Planeta Prioritário até o próximo Conflito ali."
         },
         {
           "label": "PRESSÃO",
@@ -107,14 +107,14 @@
           "text": "Você descarta 1 carta de Ação OU perde 2 recursos."
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, targeting crosshair locked on a planet, glowing red. Title block: title “CERCO DE COMBATE” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 04/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (red glow): label “DIRETRIZ”, body text “EXTERMINAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “+1 de Força para o Automa no Planeta Prioritário até o próximo Conflito ali.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Você descarta 1 carta de Ação OU perde 2 recursos.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, targeting crosshair locked on a planet, glowing red. Title block: title “CERCO DE COMBATE” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 04/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (red glow): label “DIRETRIZ”, body text “EXTERMINAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “+1 de Força para a Armada no Planeta Prioritário até o próximo Conflito ali.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Você descarta 1 carta de Ação OU perde 2 recursos.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_05",
       "file_name": "ia_05.png",
       "type": "ai_card",
       "title": "MANOBRA DE ENGENHARIA",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 05/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 05/08",
       "icon": "gear with a wrench crossed over it, glowing green",
       "panels": [
         {
@@ -130,17 +130,17 @@
         {
           "label": "PRESSÃO",
           "color": "orange",
-          "text": "O Automa ganha +1 de Força em todos os Conflitos neste turno."
+          "text": "A Armada ganha +1 de Força em todos os Conflitos neste turno."
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, gear with a wrench crossed over it, glowing green. Title block: title “MANOBRA DE ENGENHARIA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 05/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (green glow): label “DIRETRIZ”, body text “EXPANDIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Sem efeito adicional.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “O Automa ganha +1 de Força em todos os Conflitos neste turno.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, gear with a wrench crossed over it, glowing green. Title block: title “MANOBRA DE ENGENHARIA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 05/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (green glow): label “DIRETRIZ”, body text “EXPANDIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Sem efeito adicional.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “A Armada ganha +1 de Força em todos os Conflitos neste turno.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_06",
       "file_name": "ia_06.png",
       "type": "ai_card",
       "title": "INVASÃO EM MASSA",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 06/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 06/08",
       "icon": "three stacked chevrons pointing forward like a fleet, glowing red",
       "panels": [
         {
@@ -151,7 +151,7 @@
         {
           "label": "EFEITO ADICIONAL",
           "color": "cyan",
-          "text": "Se for o 1º marcador no planeta alvo (o Planeta Prioritário), o Automa avança 2 espaços no lugar do avanço normal."
+          "text": "Se for o 1º marcador no planeta alvo (o Planeta Prioritário), a Armada avança 2 espaços no lugar do avanço normal."
         },
         {
           "label": "PRESSÃO",
@@ -159,14 +159,14 @@
           "text": "Você perde 1 Minério se tiver 3+ na trilha."
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, three stacked chevrons pointing forward like a fleet, glowing red. Title block: title “INVASÃO EM MASSA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 06/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (red glow): label “DIRETRIZ”, body text “EXTERMINAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Se for o 1º marcador no planeta alvo (o Planeta Prioritário), o Automa avança 2 espaços no lugar do avanço normal.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Você perde 1 Minério se tiver 3+ na trilha.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, three stacked chevrons pointing forward like a fleet, glowing red. Title block: title “INVASÃO EM MASSA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 06/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (red glow): label “DIRETRIZ”, body text “EXTERMINAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Se for o 1º marcador no planeta alvo (o Planeta Prioritário), a Armada avança 2 espaços no lugar do avanço normal.”. Panel 3 (red-orange glow): label “PRESSÃO”, body text “Você perde 1 Minério se tiver 3+ na trilha.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_07",
       "file_name": "ia_07.png",
       "type": "ai_card",
       "title": "EXPLORAÇÃO PROFUNDA",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 07/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 07/08",
       "icon": "ringed planet seen through a telescope reticle, glowing purple",
       "panels": [
         {
@@ -182,18 +182,18 @@
         {
           "label": "PRESSÃO",
           "color": "orange",
-          "text": "Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele.",
+          "text": "Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela.",
           "tag": "NÃO VALE NO INICIANTE • VALERIUS VEX IGNORA"
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, ringed planet seen through a telescope reticle, glowing purple. Title block: title “EXPLORAÇÃO PROFUNDA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 07/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (purple glow): label “DIRETRIZ”, body text “EXPLORAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Sem efeito adicional.”. Panel 3 (red-orange glow): label “PRESSÃO”, with a small warning badge at its top right reading “NÃO VALE NO INICIANTE • VALERIUS VEX IGNORA”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, ringed planet seen through a telescope reticle, glowing purple. Title block: title “EXPLORAÇÃO PROFUNDA” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 07/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (purple glow): label “DIRETRIZ”, body text “EXPLORAR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “Sem efeito adicional.”. Panel 3 (red-orange glow): label “PRESSÃO”, with a small warning badge at its top right reading “NÃO VALE NO INICIANTE • VALERIUS VEX IGNORA”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "ia_08",
       "file_name": "ia_08.png",
       "type": "ai_card",
       "title": "MOBILIZAÇÃO TOTAL",
-      "subtitle": "PROTOCOLO ASTERIA • CARTA DE IA 08/08",
+      "subtitle": "PROTOCOLO ASTERIA • CARTA DE ORDEM 08/08",
       "icon": "two resource bars with an upward arrow, glowing blue",
       "panels": [
         {
@@ -204,16 +204,16 @@
         {
           "label": "EFEITO ADICIONAL",
           "color": "cyan",
-          "text": "O Automa ganha +2 no recurso mais baixo e +1 no mais alto (1 vez por turno)."
+          "text": "A Armada ganha +2 no recurso mais baixo e +1 no mais alto (1 vez por turno)."
         },
         {
           "label": "PRESSÃO",
           "color": "orange",
-          "text": "Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele.",
+          "text": "Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela.",
           "tag": "NÃO VALE NO INICIANTE"
         }
       ],
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, two resource bars with an upward arrow, glowing blue. Title block: title “MOBILIZAÇÃO TOTAL” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE IA 08/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (blue glow): label “DIRETRIZ”, body text “EXTRAIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “O Automa ganha +2 no recurso mais baixo e +1 no mais alto (1 vez por turno).”. Panel 3 (red-orange glow): label “PRESSÃO”, with a small warning badge at its top right reading “NÃO VALE NO INICIANTE”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, o Automa toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dele.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, two resource bars with an upward arrow, glowing blue. Title block: title “MOBILIZAÇÃO TOTAL” in large bold uppercase; subtitle “PROTOCOLO ASTERIA • CARTA DE ORDEM 08/08” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (blue glow): label “DIRETRIZ”, body text “EXTRAIR”. Panel 2 (cyan glow): label “EFEITO ADICIONAL”, body text “A Armada ganha +2 no recurso mais baixo e +1 no mais alto (1 vez por turno).”. Panel 3 (red-orange glow): label “PRESSÃO”, with a small warning badge at its top right reading “NÃO VALE NO INICIANTE”, body text “Se você tiver 2 ou mais cartas de Planeta na mão, a Armada toma 1 delas (a de menor Força; empate: você escolhe) para a Reserva de Planetas dela.”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "comandante_valerius_vex",
@@ -240,12 +240,12 @@
           "color": "neutral",
           "items": [
             "1. Prioriza o planeta aberto mais próximo de Conflito (empate: mais à esquerda).",
-            "2. O efeito adicional e a Pressão da Carta de IA continuam valendo. Exceção: ignora a Pressão da Carta de IA 07."
+            "2. O efeito adicional e a Pressão da Carta de Ordem continuam valendo. Exceção: ignora a Pressão da Carta de Ordem 07."
           ]
         }
       ],
       "footer": "PROTOCOLO ASTERIA - COMANDANTE 1/4",
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, angular red faction crest. Title block: title “VALERIUS VEX” in large bold uppercase, with an icon to the left of the title: crossed missiles over a crosshair, glowing red; subtitle “PROTOCOLO ASTERIA • COMANDANTE BÉLICO” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (cyan glow): label “FOCO: VITÓRIA MILITAR”, body text “(Domine 3 Planetas)”. Panel 2 (neutral dark steel glow): label “REGRA PASSIVA”, body text “Sem bônus fixo por Exterminar. Ao virar carta de Ação, usa a borda de maior Força no lugar da Diretriz (desempate: Exterminar → Expandir → Explorar → Extrair).”. Panel 3 (neutral dark steel glow): label “DECISÕES DE PRIORIDADE”, then a numbered list: “1. Prioriza o planeta aberto mais próximo de Conflito (empate: mais à esquerda).” “2. O efeito adicional e a Pressão da Carta de IA continuam valendo. Exceção: ignora a Pressão da Carta de IA 07.”. Footer line at the bottom center in small text: “PROTOCOLO ASTERIA - COMANDANTE 1/4”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, angular red faction crest. Title block: title “VALERIUS VEX” in large bold uppercase, with an icon to the left of the title: crossed missiles over a crosshair, glowing red; subtitle “PROTOCOLO ASTERIA • COMANDANTE BÉLICO” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (cyan glow): label “FOCO: VITÓRIA MILITAR”, body text “(Domine 3 Planetas)”. Panel 2 (neutral dark steel glow): label “REGRA PASSIVA”, body text “Sem bônus fixo por Exterminar. Ao virar carta de Ação, usa a borda de maior Força no lugar da Diretriz (desempate: Exterminar → Expandir → Explorar → Extrair).”. Panel 3 (neutral dark steel glow): label “DECISÕES DE PRIORIDADE”, then a numbered list: “1. Prioriza o planeta aberto mais próximo de Conflito (empate: mais à esquerda).” “2. O efeito adicional e a Pressão da Carta de Ordem continuam valendo. Exceção: ignora a Pressão da Carta de Ordem 07.”. Footer line at the bottom center in small text: “PROTOCOLO ASTERIA - COMANDANTE 1/4”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "comandante_kairos_solis",
@@ -303,13 +303,13 @@
           "label": "DECISÕES DE PRIORIDADE",
           "color": "neutral",
           "items": [
-            "1. Prioriza planeta sem carta Expandir do Automa.",
+            "1. Prioriza planeta sem carta Expandir da Armada.",
             "2. Se a Diretriz for Extrair e Lyra-9 não tiver nenhuma carta Expandir na área: converte em Expandir."
           ]
         }
       ],
       "footer": "PROTOCOLO ASTERIA - COMANDANTE 3/4",
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, green circuit-hexagon crest. Title block: title “LYRA-9” in large bold uppercase, with an icon to the left of the title: gear inside a hexagonal circuit, glowing green; subtitle “PROTOCOLO ASTERIA • COMANDANTE ENGENHEIRA” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (cyan glow): label “FOCO: VITÓRIA TECNOLÓGICA”, body text “(4 Expandir na área + 1 carta de Ação ativa em cada planeta aberto)”. Panel 2 (neutral dark steel glow): label “REGRA PASSIVA”, body text “Mantém até 4 cartas Expandir na área (precisa de 4 para a Tecnológica). Se tiver 2+ Expandir na área: +1 de Força no total em Conflitos.”. Panel 3 (neutral dark steel glow): label “DECISÕES DE PRIORIDADE”, then a numbered list: “1. Prioriza planeta sem carta Expandir do Automa.” “2. Se a Diretriz for Extrair e Lyra-9 não tiver nenhuma carta Expandir na área: converte em Expandir.”. Footer line at the bottom center in small text: “PROTOCOLO ASTERIA - COMANDANTE 3/4”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, green circuit-hexagon crest. Title block: title “LYRA-9” in large bold uppercase, with an icon to the left of the title: gear inside a hexagonal circuit, glowing green; subtitle “PROTOCOLO ASTERIA • COMANDANTE ENGENHEIRA” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (cyan glow): label “FOCO: VITÓRIA TECNOLÓGICA”, body text “(4 Expandir na área + 1 carta de Ação ativa em cada planeta aberto)”. Panel 2 (neutral dark steel glow): label “REGRA PASSIVA”, body text “Mantém até 4 cartas Expandir na área (precisa de 4 para a Tecnológica). Se tiver 2+ Expandir na área: +1 de Força no total em Conflitos.”. Panel 3 (neutral dark steel glow): label “DECISÕES DE PRIORIDADE”, then a numbered list: “1. Prioriza planeta sem carta Expandir da Armada.” “2. Se a Diretriz for Extrair e Lyra-9 não tiver nenhuma carta Expandir na área: converte em Expandir.”. Footer line at the bottom center in small text: “PROTOCOLO ASTERIA - COMANDANTE 3/4”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     },
     {
       "id": "comandante_magnus_vantage",
@@ -369,15 +369,15 @@
           "label": "NÍVEIS DE DIFICULDADE",
           "color": "cyan",
           "items": [
-            "Iniciante: 1 carta de IA por turno. Sem bônus base (o +3 continua valendo). Ignore as Pressões das Cartas de IA 03, 07 e 08.",
-            "Padrão: 1 carta de IA por turno.",
-            "Veterano: 2 cartas de IA em turnos pares (a 2ª age no Planeta Prioritário) e +1 de Força.",
-            "Impossível: 2 cartas de IA por turno, marcador no 1º espaço do planeta mais à esquerda, +1 de Força. O Automa joga primeiro."
+            "Iniciante: 1 Carta de Ordem por turno. Sem bônus base (o +3 continua valendo). Ignore as Pressões das Cartas de Ordem 03, 07 e 08.",
+            "Padrão: 1 Carta de Ordem por turno.",
+            "Veterano: 2 Cartas de Ordem em turnos pares (a 2ª age no Planeta Prioritário) e +1 de Força.",
+            "Impossível: 2 Cartas de Ordem por turno, marcador no 1º espaço do planeta mais à esquerda, +1 de Força. A Armada joga primeiro."
           ]
         }
       ],
       "footer": "PROTOCOLO ASTERIA - CARTA DE REFERÊNCIA",
-      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, neutral hexagonal crest with a blank shield. Title block: title “MODO GENÉRICO” in large bold uppercase, with an icon to the left of the title: plain hexagon shield, glowing cyan; subtitle “PROTOCOLO ASTERIA • SEM COMANDANTE” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (neutral dark steel glow): label “REGRA PASSIVA”, body text “+3 de Força em Conflitos em todos os níveis (soma-se ao +1 do Veterano e do Impossível).”. Panel 2 (neutral dark steel glow): label “DECISÕES DE PRIORIDADE”, then a numbered list: “1. Prioriza o planeta aberto onde você está mais avançado (empate: mais à esquerda).”. Panel 3 (cyan glow): label “NÍVEIS DE DIFICULDADE”, then a list (one line per item, no numbers or bullets added): “Iniciante: 1 carta de IA por turno. Sem bônus base (o +3 continua valendo). Ignore as Pressões das Cartas de IA 03, 07 e 08.” “Padrão: 1 carta de IA por turno.” “Veterano: 2 cartas de IA em turnos pares (a 2ª age no Planeta Prioritário) e +1 de Força.” “Impossível: 2 cartas de IA por turno, marcador no 1º espaço do planeta mais à esquerda, +1 de Força. O Automa joga primeiro.”. Footer line at the bottom center in small text: “PROTOCOLO ASTERIA - CARTA DE REFERÊNCIA”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
+      "prompt": "Use style @painel_tatico_scifi. Portrait 3:4 board game card, layout only as follows, top to bottom. Top center: a small emblem icon, neutral hexagonal crest with a blank shield. Title block: title “MODO GENÉRICO” in large bold uppercase, with an icon to the left of the title: plain hexagon shield, glowing cyan; subtitle “PROTOCOLO ASTERIA • SEM COMANDANTE” below it in smaller text. Below, 3 stacked full-width text panels with equal margins: Panel 1 (neutral dark steel glow): label “REGRA PASSIVA”, body text “+3 de Força em Conflitos em todos os níveis (soma-se ao +1 do Veterano e do Impossível).”. Panel 2 (neutral dark steel glow): label “DECISÕES DE PRIORIDADE”, then a numbered list: “1. Prioriza o planeta aberto onde você está mais avançado (empate: mais à esquerda).”. Panel 3 (cyan glow): label “NÍVEIS DE DIFICULDADE”, then a list (one line per item, no numbers or bullets added): “Iniciante: 1 Carta de Ordem por turno. Sem bônus base (o +3 continua valendo). Ignore as Pressões das Cartas de Ordem 03, 07 e 08.” “Padrão: 1 Carta de Ordem por turno.” “Veterano: 2 Cartas de Ordem em turnos pares (a 2ª age no Planeta Prioritário) e +1 de Força.” “Impossível: 2 Cartas de Ordem por turno, marcador no 1º espaço do planeta mais à esquerda, +1 de Força. A Armada joga primeiro.”. Footer line at the bottom center in small text: “PROTOCOLO ASTERIA - CARTA DE REFERÊNCIA”. Render every quoted text exactly as written in Portuguese, accents included, and add no other text."
     }
   ]
 }
