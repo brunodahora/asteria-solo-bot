@@ -1388,7 +1388,7 @@ const VICTORIES = [
 
 /** manual_solo_v2.md, "Termos do modo solo". */
 const TERMS: [string, string][] = [
-  ['Armada', 'a frota adversária automática. Ela joga com a facção oposta à sua.'],
+  ['Armada', 'a frota automática do Antigo Império, sua adversária. Ela joga com a facção oposta à sua, que o Império tomou.'],
   [
     'Carta de Ordem',
     'a carta que comanda o turno da Armada. Há 8 delas, e juntas formam o Baralho de Ordens.',
@@ -1519,8 +1519,12 @@ function RulesPage() {
 
       <div className="rules__intro">
         <p>
+          <b>Ano 3.264 d.C.</b>
+        </p>
+        <p>Antes das facções, a galáxia teve um único regente: o Antigo Império. Ele caiu, e dos seus restos nasceram os Green Stars e a Red Guild. Mas o Império nunca desapareceu. Por séculos, seus herdeiros esperaram nas sombras pelo momento de voltar. Esse momento chegou: o Protocolo Asteria está em curso. O Império tomou o controle da facção rival e agora avança sob as cores dela, com a sua Armada e os seus 4 generais mais fortes. Só a sua facção ainda está entre o Antigo Império e o trono da galáxia.</p>
+        <p>
           O Protocolo Asteria permite jogar <i>Asteria</i> sozinho. Você enfrenta a{' '}
-          <b>Armada</b>, uma frota adversária controlada por regras simples. Ela não tem mão de
+          <b>Armada</b> do Antigo Império, uma frota controlada por regras simples. Ela não tem mão de
           cartas e não toma decisões difíceis: a cada turno, uma carta diz o que ela faz.
         </p>
         <p>
@@ -1932,9 +1936,10 @@ function RulesPage() {
 
         <RuleSection idx={9} title="Comandantes e Modo Genérico">
           <p>
-            O Comandante dá à Armada uma personalidade: um foco de vitória, uma regra passiva, um
-            jeito de escolher o Planeta Prioritário e, em alguns casos, uma conversão de Diretriz.
-            Se você não usar Comandante, jogue no Modo Genérico.
+            Cada Comandante é um dos 4 generais do Antigo Império. Ele dá à Armada uma
+            personalidade: um foco de vitória, uma regra passiva, um jeito de escolher o Planeta
+            Prioritário e, em alguns casos, uma conversão de Diretriz. Se você não usar Comandante,
+            jogue no Modo Genérico: a Armada luta sem um general no comando.
           </p>
           <p>
             Nas regras abaixo, "na área" refere-se sempre à área de jogo da Armada. O número de
@@ -2078,7 +2083,7 @@ function CreditsPage() {
           <p className="credits__note">
             Modo solo não oficial (<b>Protocolo Asteria</b>) idealizado e desenvolvido por Bruno
             Vercelino da Hora (brunodahora) para o jogo de cartas <b>Asteria</b> (de Augusto
-            Rocha, Glyp Games / MeepleBR). Ferramenta feita por fã, sem vínculo com a editora. Ela
+            Correia Rocha, Glyptodon Studio / MeepleBR). Ferramenta feita por fã, sem vínculo com a editora. Ela
             não substitui o manual do jogo.
           </p>
           <div className="credits__links">

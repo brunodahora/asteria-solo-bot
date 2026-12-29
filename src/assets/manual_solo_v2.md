@@ -2,7 +2,13 @@
 
 *Um modo solo não oficial para o jogo de cartas Asteria*
 
-O Protocolo Asteria permite jogar *Asteria* sozinho. Você enfrenta a **Armada**, uma frota adversária controlada por regras simples. Ela não tem mão de cartas e não toma decisões difíceis: a cada turno, uma carta diz o que ela faz.
+**Ano 3.264 d.C.**
+
+Antes das facções, a galáxia teve um único regente: o Antigo Império. Ele caiu, e dos seus restos nasceram os Green Stars e a Red Guild. Mas o Império nunca desapareceu. Por séculos, seus herdeiros esperaram nas sombras pelo momento de voltar. Esse momento chegou: o Protocolo Asteria está em curso. O Império tomou o controle da facção rival e agora avança sob as cores dela, com a sua Armada e os seus 4 generais mais fortes. Só a sua facção ainda está entre o Antigo Império e o trono da galáxia.
+
+---
+
+O Protocolo Asteria permite jogar *Asteria* sozinho. Você enfrenta a **Armada** do Antigo Império, uma frota controlada por regras simples. Ela não tem mão de cartas e não toma decisões difíceis: a cada turno, uma carta diz o que ela faz.
 
 A ideia central é que a Armada responde a você. Em cada planeta onde você joga uma carta de Ação, ela joga uma carta de volta, tirada do topo do Baralho de Ação. Assim, cada planeta que você disputa vira um planeta onde ela também está presente.
 
@@ -23,7 +29,7 @@ A Armada vence ao somar 3 pontos com as conquistas descritas em "Como a Armada v
 
 ## Termos do modo solo
 
-- **Armada:** a frota adversária automática. Ela joga com a facção oposta à sua.
+- **Armada:** a frota automática do Antigo Império, sua adversária. Ela joga com a facção oposta à sua, que o Império tomou.
 - **Carta de Ordem:** a carta que comanda o turno da Armada. Há 8 delas, e juntas formam o **Baralho de Ordens**.
 - **Diretriz:** a borda que a Armada ativa neste turno: Extrair (Azul), Expandir (Verde), Explorar (Roxo) ou Exterminar (Vermelho). Cada Carta de Ordem indica uma Diretriz.
 - **Efeito Adicional:** um bônus extra que a Carta de Ordem dá à Armada.
@@ -197,7 +203,7 @@ Se é a sua primeira partida, comece no Iniciante ou no Padrão, no Modo Genéri
 
 ## 9. Comandantes e Modo Genérico
 
-O Comandante dá à Armada uma personalidade: um foco de vitória, uma regra passiva, um jeito de escolher o Planeta Prioritário e, em alguns casos, uma conversão de Diretriz. Se você não usar Comandante, jogue no Modo Genérico.
+Cada Comandante é um dos 4 generais do Antigo Império. Ele dá à Armada uma personalidade: um foco de vitória, uma regra passiva, um jeito de escolher o Planeta Prioritário e, em alguns casos, uma conversão de Diretriz. Se você não usar Comandante, jogue no Modo Genérico: a Armada luta sem um general no comando.
 
 Nas regras abaixo, "na área" refere-se sempre à área de jogo da Armada. O número de cada Comandante (1/4 a 4/4) é o número impresso na carta dele.
 
@@ -316,4 +322,4 @@ Não. Em Conflito, os únicos bônus vindos das Cartas de Ordem são os da 04 e 
 
 ---
 
-*Nota de Créditos: modo solo não oficial (Protocolo Asteria) idealizado e desenvolvido por Bruno Vercelino da Hora (brunodahora) para o jogo de cartas Asteria (de Augusto Rocha, Glyp Games / MeepleBR).*
+*Nota de Créditos: modo solo não oficial (Protocolo Asteria) idealizado e desenvolvido por Bruno Vercelino da Hora (brunodahora) para o jogo de cartas Asteria (de Augusto Correia Rocha, Glyptodon Studio / MeepleBR).*
