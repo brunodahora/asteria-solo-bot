@@ -1491,3 +1491,29 @@ a {
 .ai-section__note + .ai-section__text {
   margin-top: 10px;
 }
+
+/* Pressão que não vale nesta partida (nível ou Comandante) */
+.ai-section--skipped {
+  --edge: var(--text-dim);
+  --fill: linear-gradient(160deg, rgba(30, 40, 50, 0.9), rgba(16, 24, 32, 0.9));
+}
+
+.ai-section--skipped .ai-section__label {
+  color: var(--text-dim);
+  text-shadow: none;
+}
+
+.ai-section--skipped .step {
+  background: var(--text-dim);
+}
+
+.ai-section--skipped .ai-section__text {
+  color: var(--text-dim);
+}
+
+.ai-section__skip {
+  margin: 0 0 6px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
