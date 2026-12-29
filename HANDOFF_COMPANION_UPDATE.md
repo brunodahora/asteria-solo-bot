@@ -1,14 +1,34 @@
 # Handoff: update the companion app to solo manual v2
 
+## Follow-up (after commit ab9414c)
+
+Commit `ab9414c` updated the app from an earlier draft of the manual. The manual has since been rewritten for first-time players, and the open points are settled. Bring the app in line with the current `src/assets/manual_solo_v2.md`:
+
+1. **Naming.** Remove "Ação Espelho" and "v2" from everything the player sees (`src/App.tsx` ~1026, ~1436, ~1503, ~1516). Rename "Regras do Bot" to "Regras do Automa" (~589, ~1437) and "Blefe do Bot" to "Blefe do Automa" (~1645, ~1648). Code comments may keep pointing at `manual_solo_v2.md`, but cite section names, not "Manual Solo v2".
+2. **Section and term wording.** The manual now says "Diretriz e resposta" / "Resposta nos planetas" instead of "Espelhamento", and has a "Termos do modo solo" glossary and an example turn. Copy rule text from the manual again where the app quotes it.
+3. **Rules page sections.**
+   - Replace "Esclarecimentos" (~1812) with the manual's "Dúvidas Frequentes" (section 11, question and answer pairs). It now includes the three new rulings below.
+   - Remove "Pontos em Aberto" (~1876). There are no open points left.
+   - Remove the balance tables (~1352, ~1361) from the player-facing rules page, or move them behind a small "Notas de balanceamento" link. Their source is now `src/assets/balanceamento_solo.md`.
+4. **New rulings to show in the turn view:**
+   - AI cards 01 and 04: "Você escolhe qual recurso perde." On 04: "Você escolhe entre descartar 1 carta de Ação ou perder 2 recursos; se não puder cumprir uma, cumpra a outra."
+   - When the Automa opens a planet (03 effect or Explorar): "A ponta da trilha com mais ícones de recurso nos 3 primeiros espaços fica voltada para o Automa (empate: você escolhe)."
+5. **Setup order.** The manual's setup is now: mesa → você → nível → Comandante → Automa → Baralho de IA → ajustes → primeiro jogador. Match the setup modal's order and wording.
+6. **PDF.** `src/assets/manual_solo_v2.pdf` has been regenerated from the new manual. Delete the old `src/assets/manual_solo.pdf` if it's still there.
+
+Then run the checks below again.
+
 Update `src/App.tsx` so the app matches `src/assets/manual_solo_v2.md`. The rules changed after a rebalance against the real card deck. The app still shows the old rules.
 
 ## Source of truth
 
 Read these before editing. Where they disagree with this handoff, they win.
 
-1. `src/assets/manual_solo_v2.md`: the solo manual. The AI card table is section 10; commanders are section 9; levels are section 8; balance figures are section 12.
+1. `src/assets/manual_solo_v2.md`: the solo manual. The AI card table is section 10; commanders are section 9; levels are section 8; player FAQ is section 11.
 2. `sim/FINAL_CHANGES_PT.md`: the approved card, commander and level text, plus the owner rulings.
-3. `src/assets/asteria_cards.json`: the real deck data. The app does not need it today.
+3. `src/assets/cartas_solo.md`: the text printed on every solo card.
+4. `src/assets/balanceamento_solo.md`: balance figures (maintainer notes, not player-facing).
+5. `src/assets/asteria_cards.json`: the real deck data. The app does not need it today.
 
 Copy rule text from the manual word for word. Don't paraphrase it.
 
@@ -58,9 +78,10 @@ Line numbers are approximate.
    - The Generic +3 is a commander passive, not a level bonus. Show it through `COMMANDERS`, not `conflictNote`. Check that `TurnPhases` still says, for example, "+3 +1 = +4" for Generic on Veterano, or shows both lines.
 5. **`TurnPhases`** (~line 893). Phase 2 text already lists Diretriz → Espelho → Pressão. Check it against manual section 3 and keep that order.
 6. **`VICTORIES`** (~line 1269). Exploração: "3 planetas na Reserva (Kairos Solis: 2)". Tecnológica already says 3 (Lyra-9: 4).
-7. **`BALANCE`** (~line 1293). Replace with the 4-level table from section 12 (Iniciante, Padrão, Veterano, Impossível). The table that renders it needs a 4th column and new headers. Consider adding the hábil/casual range table too.
-8. **`RulesPage`.** It maps over `DIFFICULTIES`, `COMMANDERS` and `AI_CARDS`, so most text follows from steps 1–4. Check any hard-coded rules text against manual sections 3, 6, 7 and 11 (14 clarifications). Section 6 now says "bônus das Cartas de IA (ex.: 04 e 05)" instead of "bônus da Diretriz".
-9. **Saved games.** Bump `APP_VERSION` to `3.0.0` and `STORAGE_KEY` to `asteria-solo-bot:v3`. Old saves hold old card objects; `loadState` should drop them. Check `loadState` to make sure an old key isn't migrated by accident.
+7. **`BALANCE`** (~line 1293). Replace with the 4-level table from `src/assets/balanceamento_solo.md` (Iniciante, Padrão, Veterano, Impossível). The table that renders it needs a 4th column and new headers. Consider adding the hábil/casual range table too.
+8. **`RulesPage`.** It maps over `DIFFICULTIES`, `COMMANDERS` and `AI_CARDS`, so most text follows from steps 1–4. Check any hard-coded rules text against manual sections 3, 6, 7 and 11 (FAQ). Section 6 now says "bônus das Cartas de IA 04 e 05" instead of "bônus da Diretriz".
+9. **Manual PDF.** Point the import in `src/App.tsx:11` at `src/assets/manual_solo_v2.pdf` and delete the old `src/assets/manual_solo.pdf`.
+10. **Saved games.** Bump `APP_VERSION` to `3.0.0` and `STORAGE_KEY` to `asteria-solo-bot:v3`. Old saves hold old card objects; `loadState` should drop them. Check `loadState` to make sure an old key isn't migrated by accident.
 
 ## Out of scope
 
@@ -90,11 +111,10 @@ Manual test in the browser:
 
 Don't deploy (`pnpm deploy`), commit or push without the owner's explicit OK.
 
-## Open rules questions
+## Rules settled after the first draft of this handoff
 
-These aren't settled. Keep the app neutral on them and don't invent a ruling.
+The owner ruled on the former open points. The manual (sections 6, 10 and 11) has the text:
 
-1. AI cards 01 and 04: who picks the lost resource, and who picks between "descartar 1 carta de Ação" and "perder 2 recursos" on 04.
-2. AI card 03 Effect: who chooses which side of a planet the Automa opens faces each player.
-3. Manual section 6 changed "bônus da Diretriz" to "bônus das Cartas de IA (ex.: 04 e 05)". The owner hasn't confirmed this.
-4. On the Kairos card art (`nano_banana_cards.json`), the 2-in-Reserve rule appears only on the FOCO line. The manual has the full text.
+1. AI cards 01 and 04: you choose which resource you lose. On 04 you also choose between discarding 1 Action card and losing 2 resources; if you can't do one, do the other.
+2. A planet the Automa opens: the end of the track with more resource icons in its first 3 spaces faces the Automa (tie: you choose).
+3. The Automa's Conflict bonuses from AI cards are only those of 04 and 05. The Diretriz gives no bonus.

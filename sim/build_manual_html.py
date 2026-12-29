@@ -44,9 +44,10 @@ while i < len(lines):
         o.append(f"<{tag}>"+"".join("<li>"+(inline(x.split("\x00")[0])+("<ul>"+"".join(f"<li>{inline(y)}</li>" for y in x.split("\x00")[1].split("\x01"))+"</ul>" if "\x00" in x else ""))+"</li>" for x in items)+f"</{tag}>"); continue
     if not l.strip(): flush(); i+=1; continue
     para.append(l.strip()); i+=1
+    if l.strip().startswith("**") and l.strip().endswith("?**"): o.append('<p class="q">' + inline(para.pop()) + "</p>")
 flush()
 css="""@page{size:A4;margin:16mm 14mm}body{font-family:-apple-system,Helvetica,Arial,sans-serif;font-size:10pt;line-height:1.4;color:#111}
 h1{font-size:18pt;border-bottom:2px solid #333;padding-bottom:4px}h2{font-size:13.5pt;margin-top:18px;break-after:avoid;color:#1b3a5c}
 h3{font-size:11pt;break-after:avoid}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:8.6pt;break-inside:auto}
-th,td{border:1px solid #999;padding:4px 5px;vertical-align:top}th{background:#e8edf3}tr{break-inside:avoid}hr{border:0;border-top:1px solid #ccc;margin:14px 0}"""
-open(out,"w",encoding="utf-8").write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Protocolo Asteria — Manual Solo v2</title><style>{css}</style></head><body>{"".join(o)}</body></html>')
+th,td{border:1px solid #999;padding:4px 5px;vertical-align:top}th{background:#e8edf3}tr{break-inside:avoid}p.q{margin-bottom:2px;break-after:avoid}hr{border:0;border-top:1px solid #ccc;margin:14px 0}"""
+open(out,"w",encoding="utf-8").write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Protocolo Asteria — Manual do Modo Solo</title><style>{css}</style></head><body>{"".join(o)}</body></html>')

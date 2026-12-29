@@ -35,6 +35,10 @@ Aprovado pelo dono em 2026-12-28. Tune: sim/final_tune.json.
 - Carta 17: quem recua escolhe o planeta (o Automa recua no planeta mais longe de Conflito).
 - Fase 1 (Coleta): 'Expandir na área' é a área do Automa (o 'do jogador' do handoff 4.1 é erro de digitação).
 - Carta #38 confirmada.
+- Cartas de IA 01 e 04: você escolhe qual recurso perde.
+- Carta de IA 04: você escolhe entre descartar 1 carta de Ação ou perder 2 recursos. Se não puder cumprir uma das opções, cumpra a outra.
+- Planeta aberto pelo Automa (Efeito da Carta de IA 03 ou Explorar): a ponta da trilha com mais ícones de recurso nos 3 primeiros espaços fica voltada para o Automa; empate: você escolhe.
+- Força do Automa em Conflito: os bônus vêm das Cartas de IA (04 e 05); não existe bônus fixo pela Diretriz.
 
 ## Resultado (vitória do Automa, média jogador hábil/casual, n=3000)
 

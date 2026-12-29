@@ -1,6 +1,6 @@
 # Balance simulation
 
-Monte Carlo simulation of the Protocolo Asteria solo mode. It produced the balance figures in `src/assets/manual_solo_v2.md` (section 12). It is not part of the app build.
+Monte Carlo simulation of the Protocolo Asteria solo mode. It produced the balance figures in `src/assets/balanceamento_solo.md`. It is not part of the app build.
 
 Requires Python 3.12, standard library only. Run from this folder.
 
@@ -32,6 +32,8 @@ It prints the human win rate per level and commander (mean of the two player pro
 | `final_tune.json` | The approved tune. |
 | `FINAL_CHANGES_PT.md` | Approved Portuguese text for the changed cards, commanders and levels, plus owner rulings. |
 | `build_nano_banana.py` | Writes `../src/assets/nano_banana_cards.json` (Nano Banana card prompts). |
+| `build_cards_md.py` | Writes `../src/assets/cartas_solo.md` (printed card text) from the Nano Banana JSON. |
+| `build_manual_html.py` | Renders the manual to HTML for printing to `../src/assets/manual_solo_v2.pdf` with headless Chrome (see its docstring). |
 
 ## Limits
 
