@@ -1,3 +1,5 @@
+> **Superado.** Este é o handoff original de design e está desatualizado (regras, nomes e créditos). Use `HANDOFF_RULES.md` na raiz do repositório e o manual em `src/assets/manual_solo_v2.md`.
+
 # Handoff Técnico & de Design — Protocolo Asteria (Modo Solo)
 
 **Projeto:** Expansão solo não oficial (*Automa*) para o jogo de cartas *Asteria* (de Augusto Rocha, Glyp Games / MeepleBR).
