@@ -26,3 +26,6 @@ dist-ssr
 
 # Manual oficial do jogo base (material da editora, não redistribuir)
 src/assets/asteria_manual_asteria_atualizado_321977.pdf
+
+# Python
+__pycache__/

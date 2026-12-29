@@ -1,0 +1,1597 @@
+{
+ "action_cards": [
+  {
+   "number": 1,
+   "cost_energy": 4,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 4,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "[GIRE:EXTRAIR] sua ou de seu oponente",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 5,
+    "text": "[EXPANDIR] custa [E] a menos",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r1R"
+  },
+  {
+   "number": 2,
+   "cost_energy": 2,
+   "cost_mineral": 1,
+   "explorar": {
+    "force": 1,
+    "text": "[GIRE:EXPLORAR]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "Se vencer: Destrua 1 [EXPANDIR] qualquer",
+    "markers": [
+     "conflito",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 0,
+    "text": "No começo do seu turno: [M]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r2R"
+  },
+  {
+   "number": 3,
+   "cost_energy": 3,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 4,
+    "text": "[REVEALPLANET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 0,
+    "text": "+1 [SHIP] por carta neste planeta",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "+2 [SHIP]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r3R",
+   "uncertain": "[REVEALPLANET] is the planet-with-orbit-ring-and-arrow icon; meaning not re-checked against the manual in this pass."
+  },
+  {
+   "number": 4,
+   "cost_energy": 3,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 5,
+    "text": "[REVEALPLANET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "Se perder: 2 [PLANETCARD][ADV]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 2,
+    "text": "Sempre que [EXPLORAR]: 2 [ACTIONCARD] e devolva uma",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r4R",
+   "uncertain": "[REVEALPLANET] is the planet-with-orbit-ring-and-arrow icon; meaning not re-checked against the manual in this pass."
+  },
+  {
+   "number": 5,
+   "cost_energy": 3,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 4,
+    "text": "[REVEALPLANET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 4,
+    "text": "Você e seu oponente podem [ADVRET]: não resolva seus efeitos",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "Sempre que [EXPLORAR]: 2 [ACTIONCARD] e devolva uma",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r1L",
+   "uncertain": "[REVEALPLANET] is the planet-with-orbit-ring-and-arrow icon; meaning not re-checked against the manual in this pass."
+  },
+  {
+   "number": 6,
+   "cost_energy": 1,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 0,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "Destrua uma carta sua e avance 1 espaço em qualquer planeta",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 0,
+    "text": "Se possuir menos [SHIP]: +2 [SHIP]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r2L"
+  },
+  {
+   "number": 7,
+   "cost_energy": 2,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 3,
+    "text": "2 [ACTIONCARD]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Se perder: +[M][E] e oponente -[M][E]",
+    "markers": [
+     "conflito",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 2,
+    "text": "[EXPLORAR] custa [M] a menos",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r3L"
+  },
+  {
+   "number": 8,
+   "cost_energy": 1,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 0,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "Se vencer: [PLANETCARD][ADV]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "[EXTERMINAR] custa [M] a menos",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r4L"
+  },
+  {
+   "number": 9,
+   "cost_energy": 2,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 2,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "Pegue uma carta de ação aleatória do oponente. Então ele [ACTIONCARD]",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 3,
+    "text": "Uma vez por turno: [M] [TROCAR] [E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r5R"
+  },
+  {
+   "number": 10,
+   "cost_energy": 2,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 2,
+    "text": "Jogue até uma carta a mais neste planeta",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "Se possuir menos [SHIP]: Oponente destrói uma carta",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 2,
+    "text": "No começo do seu turno: [M]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r5L"
+  },
+  {
+   "number": 11,
+   "cost_energy": 3,
+   "cost_mineral": 4,
+   "explorar": {
+    "force": 2,
+    "text": "Troque esta carta por 1 carta do oponente",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 5,
+    "text": "Se possuir mais [SHIP]: avance 1 em qualquer planeta",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 5,
+    "text": "[EXPLORAR] custa [E] a menos",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r6R"
+  },
+  {
+   "number": 12,
+   "cost_energy": 2,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 3,
+    "text": "[REVEALPLANET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Se vencer: Destrua 1 [EXPANDIR] qualquer",
+    "markers": [
+     "conflito",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 0,
+    "text": "Uma vez por turno: [ADVRET] pagando novamente seu custo",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045103 r6L",
+   "uncertain": "[REVEALPLANET] is the planet-with-orbit-ring-and-arrow icon; meaning not re-checked against the manual in this pass."
+  },
+  {
+   "number": 13,
+   "cost_energy": 3,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 3,
+    "text": "[GIRE:EXPLORAR]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "Se possuir menos [SHIP]: Oponente destrói uma carta",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "Descarte esta carta: Jogue até uma carta a mais em cada planeta",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r1R"
+  },
+  {
+   "number": 14,
+   "cost_energy": 4,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 4,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 6,
+    "text": "Se vencer: [REVEALPLANET]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 5,
+    "text": "[EXPANDIR] custa [M] a menos",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r1L"
+  },
+  {
+   "number": 15,
+   "cost_energy": 2,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 0,
+    "text": "3 [PLANETCARD][ADV] e devolva 2",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Se possuir mais [SHIP]: avance 1 em qualquer planeta",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 0,
+    "text": "Uma vez por turno, destrua uma carta sua para jogar uma carta a mais naquele planeta",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r2R"
+  },
+  {
+   "number": 16,
+   "cost_energy": 1,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 1,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "Se vencer: avance 1 espaço em qualquer planeta",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "No começo do seu turno: [M]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r2L"
+  },
+  {
+   "number": 17,
+   "cost_energy": 3,
+   "cost_mineral": 1,
+   "explorar": {
+    "force": 2,
+    "text": "Para cada carta de [EXPANDIR] neste planeta, ganhe [M][E]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "O oponente deve recuar 1 espaço em qualquer planeta",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "Se possuir menos [SHIP]: +2 [SHIP]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r3R"
+  },
+  {
+   "number": 18,
+   "cost_energy": 2,
+   "cost_mineral": 1,
+   "explorar": {
+    "force": 1,
+    "text": "Para cada carta de [EXPANDIR] neste planeta, ganhe [M][E]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 0,
+    "text": "Ganhe +1 [SHIP] por espaço avançado",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": -1,
+    "text": "Descarte esta carta: Jogue até uma carta a mais em cada planeta",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r3L"
+  },
+  {
+   "number": 19,
+   "cost_energy": 1,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 2,
+    "text": "2 [ACTIONCARD]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Cada carta [EXTERMINAR]: -1 [SHIP]",
+    "markers": [
+     "conflito",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": -1,
+    "text": "Descarte esta carta: Jogue até uma carta a mais em cada planeta",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r4R"
+  },
+  {
+   "number": 20,
+   "cost_energy": 2,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 3,
+    "text": "2 [ACTIONCARD]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Destrua uma carta sua e [ADVRET] de seu adversário. Não resolva seus efeitos",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 3,
+    "text": "Sempre que vencer um conflito: Ganhe 2 recursos do oponente",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r4L"
+  },
+  {
+   "number": 21,
+   "cost_energy": 2,
+   "cost_mineral": 1,
+   "explorar": {
+    "force": 0,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Cada carta [EXTERMINAR]: -1 [SHIP]",
+    "markers": [
+     "conflito",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "Uma vez por turno: [M] [TROCAR] [E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r5R"
+  },
+  {
+   "number": 22,
+   "cost_energy": 3,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 4,
+    "text": "[REVEALPLANET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "[GIRE:EXTRAIR] sua ou de seu oponente",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 3,
+    "text": "Uma vez por turno: [M] [TROCAR] [E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r5L",
+   "uncertain": "[REVEALPLANET] is the planet-with-orbit-ring-and-arrow icon; meaning not re-checked against the manual in this pass."
+  },
+  {
+   "number": 23,
+   "cost_energy": 2,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 2,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "Pegue uma carta de ação aleatória da mão do oponente. Então ele [ACTIONCARD]",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "Uma vez por turno: [ADVRET] pagando novamente seu custo",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r6R"
+  },
+  {
+   "number": 24,
+   "cost_energy": 4,
+   "cost_mineral": 4,
+   "explorar": {
+    "force": 5,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 5,
+    "text": "Cada [EXTRAIR] gera apenas 1 recurso",
+    "markers": [
+     "continuo",
+     "adversario"
+    ],
+    "persistent": true
+   },
+   "expandir": {
+    "force": 4,
+    "text": "+2 [SHIP]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045331 r6L"
+  },
+  {
+   "number": 25,
+   "cost_energy": 4,
+   "cost_mineral": 4,
+   "explorar": {
+    "force": 6,
+    "text": "Descarte um planeta para jogar outra carta de ação",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 6,
+    "text": "Oponente [ADVRET]. Não resolva seus efeitos",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 5,
+    "text": "Sempre que [REVEALPLANET]: -[M][E] e [PLANETCARD][ADV]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 26,
+   "cost_energy": 4,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 5,
+    "text": "[GIRE:EXPLORAR]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 4,
+    "text": "Cada [EXTRAIR] gera apenas 1 recurso",
+    "markers": [
+     "continuo",
+     "adversario"
+    ],
+    "persistent": true
+   },
+   "expandir": {
+    "force": 3,
+    "text": "Uma vez por turno: [ADVRET] pagando novamente seu custo",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 27,
+   "cost_energy": 3,
+   "cost_mineral": 4,
+   "explorar": {
+    "force": 4,
+    "text": "Pague +2 [M] ao seu adversário: [ADVRET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Seu oponente deve destruir 1 [EXPANDIR]",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 4,
+    "text": "1x por turno pague [M][E] para seu oponente: [PLANETCARD][ADV]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 28,
+   "cost_energy": 1,
+   "cost_mineral": 1,
+   "explorar": {
+    "force": 1,
+    "text": "[REVEALPLANET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 0,
+    "text": "Destrua uma carta sua e [ADVRET] de seu adversário. Não resolva seus efeitos",
+    "markers": [
+     "imediato",
+     "adversario"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": -2,
+    "text": "Descarte esta carta: Jogue até uma carta a mais em cada planeta",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452",
+   "uncertain": "[REVEALPLANET] is the planet-with-orbit-ring-and-arrow icon; meaning not re-checked against the manual in this pass."
+  },
+  {
+   "number": 29,
+   "cost_energy": 1,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 0,
+    "text": "[PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Descarte uma carta da sua mão para ganhar [M][E]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": -1,
+    "text": "No começo do seu turno: descarte uma carta para ganhar [M][E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 30,
+   "cost_energy": 2,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 3,
+    "text": "Descarte um planeta para jogar outra carta de ação",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "Ganhe 1+ [SHIP] para cada carta de seu oponente",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "+2 [SHIP]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "extrair": {
+    "force": 2,
+    "text": "[E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 31,
+   "cost_energy": 2,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 1,
+    "text": "Jogue até uma carta a mais neste planeta",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 3,
+    "text": "Se perder: [M][E]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 0,
+    "text": "Pague 2 [M] ao seu oponente para avançar 1 espaço em qualquer planeta",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[M][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 32,
+   "cost_energy": 4,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 3,
+    "text": "Pague 2 [E] ao seu adversário: [ADVRET]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "Durante este turno, jogue até 2 cartas a mais neste planeta",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 5,
+    "text": "Descarte essa carta: [ADVRET]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 33,
+   "cost_energy": 3,
+   "cost_mineral": 5,
+   "explorar": {
+    "force": 4,
+    "text": "Para cada [EXPANDIR] nesse planeta, ganhe [PLANETCARD][ADV]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 8,
+    "text": "",
+    "markers": [],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 5,
+    "text": "Sempre que [ADVRET]: [M][E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[E][E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 34,
+   "cost_energy": 5,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 5,
+    "text": "Para cada [EXPANDIR] neste planeta, ganhe [M][E]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 5,
+    "text": "+2 [SHIP] para cada [EXPLORAR]",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 6,
+    "text": "Para realizar [PLANETCARD][ADV], seu oponente deve pagar a você [E]",
+    "markers": [
+     "continuo",
+     "adversario"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 35,
+   "cost_energy": 2,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 2,
+    "text": "[M][E]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 2,
+    "text": "Cada carta [EXTERMINAR]: +1 [SHIP]",
+    "markers": [
+     "adversario",
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "Sempre que [ADVRET]: 2 [E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 36,
+   "cost_energy": 3,
+   "cost_mineral": 2,
+   "explorar": {
+    "force": 0,
+    "text": "Ganhe [PLANETCARD][ADV] para cada [EXTERMINAR] que possuir",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "[GIRE:EXTERMINAR]: não resolva seus efeitos",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 1,
+    "text": "No começo do seu turno: descarte uma carta para ganhar [M][E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[E][E][E]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045452"
+  },
+  {
+   "number": 37,
+   "cost_energy": 2,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 1,
+    "text": "[GIRE:EXPANDIR]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "[GIRE:EXPLORAR]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 3,
+    "text": "Sempre que [ADVRET]: [E]",
+    "markers": [
+     "continuo"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": -2,
+    "text": "[M][M][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045533 right column bottom"
+  },
+  {
+   "number": 38,
+   "cost_energy": 1,
+   "cost_mineral": 3,
+   "explorar": {
+    "force": 0,
+    "text": "[GIRE:EXPANDIR]",
+    "markers": [
+     "imediato"
+    ],
+    "persistent": false
+   },
+   "exterminar": {
+    "force": 1,
+    "text": "+2 [SHIP] para cada [EXTRAIR] que possuir",
+    "markers": [
+     "conflito"
+    ],
+    "persistent": false
+   },
+   "expandir": {
+    "force": 2,
+    "text": "Para realizar [PLANETCARD][ADV], seu oponente deve pagar a você [M]",
+    "markers": [
+     "continuo",
+     "adversario"
+    ],
+    "persistent": true
+   },
+   "extrair": {
+    "force": 0,
+    "text": "[E][M]",
+    "markers": [],
+    "persistent": false
+   },
+   "source": "IMG20261228045533 right column top",
+   "number_legible": true,
+   "note": "Corner digit prints like \"30\"; confirmed #38 by the owner on 2026-12-28."
+  }
+ ],
+ "planet_cards": [
+  {
+   "id": "P1 IMG20261228045608 r1-left, grey/white moon",
+   "force": 1,
+   "segments_left_to_right": [
+    "[E]",
+    "[M]",
+    "[E]",
+    "empty",
+    "empty",
+    "empty",
+    "[M]",
+    "[E]",
+    "[M]"
+   ]
+  },
+  {
+   "id": "P2 IMG20261228045608 r1-right, purple/teal",
+   "force": 1,
+   "segments_left_to_right": [
+    "[E][M]",
+    "[M]",
+    "[E]",
+    "empty",
+    "empty",
+    "empty",
+    "[M]",
+    "[E][E]",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P3 IMG20261228045608 r2-left, green/brown",
+   "force": 1,
+   "segments_left_to_right": [
+    "[E][M]",
+    "[M]",
+    "[E]",
+    "empty",
+    "empty",
+    "empty",
+    "[M]",
+    "[E][E]",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P4 IMG20261228045608 r2-right, dark blue",
+   "force": 1,
+   "segments_left_to_right": [
+    "[M]",
+    "[M]",
+    "[E][E]",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "empty",
+    "[E][E][M]"
+   ],
+   "uncertain": "The 5 empty middle segments are faint; count fits the 9-segment pattern of all Força 1 planets."
+  },
+  {
+   "id": "P5 IMG20261228045533 top-1, grey/green-white",
+   "force": 2,
+   "segments_left_to_right": [
+    "[M]",
+    "empty",
+    "[E][M]",
+    "empty",
+    "[E][M]",
+    "empty",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P6 IMG20261228045533 top-2, pink/purple nebula",
+   "force": 2,
+   "segments_left_to_right": [
+    "[E]",
+    "[M]",
+    "[E]",
+    "empty",
+    "[M]",
+    "[E]",
+    "[M]"
+   ]
+  },
+  {
+   "id": "P7 IMG20261228045533 top-3, blue",
+   "force": 2,
+   "segments_left_to_right": [
+    "[M]",
+    "empty",
+    "[E][M]",
+    "empty",
+    "[E][M]",
+    "empty",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P8 IMG20261228045533 top-4, green/purple",
+   "force": 3,
+   "segments_left_to_right": [
+    "[M]",
+    "[M]",
+    "empty",
+    "[E]",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P9 IMG20261228045533 top-5, orange/red",
+   "force": 3,
+   "segments_left_to_right": [
+    "[M]",
+    "[M]",
+    "empty",
+    "[E]",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P10 IMG20261228045533 bottom-1, dusky pink/brown",
+   "force": 2,
+   "segments_left_to_right": [
+    "[M]",
+    "empty",
+    "[E][M]",
+    "empty",
+    "[E][M]",
+    "empty",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P11 IMG20261228045533 bottom-2, white/grey cloudy",
+   "force": 2,
+   "segments_left_to_right": [
+    "[E]",
+    "[M]",
+    "[E]",
+    "empty",
+    "[M]",
+    "[E]",
+    "[M]"
+   ]
+  },
+  {
+   "id": "P12 IMG20261228045533 bottom-3, green",
+   "force": 2,
+   "segments_left_to_right": [
+    "[E][M]",
+    "[M]",
+    "[E]",
+    "empty",
+    "[M]",
+    "[E][E]",
+    "[E]"
+   ]
+  },
+  {
+   "id": "P13 IMG20261228045533 bottom-4, dark purple/indigo",
+   "force": 3,
+   "segments_left_to_right": [
+    "empty",
+    "[M][M]",
+    "empty",
+    "[E][E]",
+    "empty"
+   ]
+  },
+  {
+   "id": "P14 IMG20261228045533 bottom-5, yellow/orange",
+   "force": 3,
+   "segments_left_to_right": [
+    "[M]",
+    "[M]",
+    "empty",
+    "[E]",
+    "[E]"
+   ]
+  }
+ ],
+ "other_cards": [
+  {
+   "kind": "resource track card (1-12), 2 identical copies",
+   "text": "Number grid 1-12 in three rows (1 2 3 4 / 5 6 7 8 / 9 10 11 12). [EXPANDIR] icon on one edge and a planet-ring icon on the opposite edge, each flanked by small up/down triangles; [M][E] in a corner. Copies: 2."
+  },
+  {
+   "kind": "Objective card, 2 identical copies",
+   "text": "OBJETIVO. 3 PTS VITÓRIA MILITAR: Domine 3 Planetas. | 2 PTS VITÓRIA DE EXPLORAÇÃO: Tenha pelo menos 2 Cartas de Planeta na mão e 3 Planetas abertos na mesa. | 2 PTS VITÓRIA TECNOLÓGICA: Tenha 3 cartas de [EXPANDIR] Expandir em sua área de jogo e 1 ativa em cada Planeta aberto. | 1 PT VITÓRIA ECONÔMICA: A qualquer momento do seu turno, tenha 5 cartas na mão e descarte 8 de cada recurso."
+  }
+ ],
+ "notes": "v2 rebuilt from the high-res photos in Downloads/asteria-cards/Photos-1-001 (1864x4096). Sources: IMG20261228045103 = cards 1-12, IMG20261228045331 = 13-24 (cards lie rotated 180 deg), IMG20261228045452 = 25-36, IMG20261228045533 = 37, 38 and planets P5-P14, IMG20261228045608 = planets P1-P4 plus the track and objective cards (other_cards unchanged from cards_real.json).\n\nCoverage: action cards 1-38 each appear exactly once; no missing or duplicate numbers. 14 planets: 4 with Força 1 (9 segments), 6 with Força 2 (7 segments), 4 with Força 3 (5 segments).\n\nDifferences vs cards_real.json:\n1. Card 11 Expandir Força 3 -> 5 (zoomed, clearly 5).\n2. Card 11 Extrair [E][M] -> [M][E] (icon order only; same resources).\n3. Card 9 Exterminar: card prints 'Pegue uma carta de ação aleatória do oponente. Então ele [ACTIONCARD]'. 'da mão' is not printed.\n4. Cards 15 and 16 were swapped. Corner numbers at full res show #15 = cost 2|2, Explorar 0 '3 [PLANETCARD][ADV] e devolva 2', Exterminar 2 'Se possuir mais [SHIP]: avance 1...' (imediato), Expandir 0 ∞ 'Uma vez por turno, destrua uma carta sua...', Extrair -2 [M][M][E]. #16 = cost 1|3, Explorar 1 [PLANETCARD][ADV], Exterminar 3 'Se vencer: avance 1 espaço...' (conflito), Expandir 1 ∞ 'No começo do seu turno: [M]', Extrair -2 [M][E][E].\n5. Planets P5-P14: segment lists were stored in reverse. All lists now run from the end nearest the Força icon (card upright: Força top-left, arc across the top). P1-P4 already used this order and are unchanged. Within a 2-icon segment the printed order is bolt then crystal ([E][M]).\n6. Old 'uncertain' notes about inferred card numbers and blurry low-res digits are dropped: every number, cost and Força was readable at high res. Card 16's (old 15/16) Extrair -2 is now directly legible.\n7. source/id fields now point at the new photo names and grid positions.\n\nVerified directly in this pass (re-cropped): card 11 Força, card 9 text, card 15/16 corner numbers and contents, card 30 ('Ganhe 1+ [SHIP] para cada carta de seu oponente', conflito), card 33 (Exterminar Força 8, blank edge), planets P1, P4, P5, P13 orientation and segments. Every other field was confirmed by the three transcription agents against the high-res photos and matched the old file.\n\nStill uncertain:\n- Card 38: the corner digit (~20 px) could read 30 or 38. It is 38 by elimination: a separate sharp #30 with different content exists in IMG20261228045452.\n- [REVEALPLANET] (planet with orbit ring and curved arrow, on Explorar of 3, 4, 5, 12, 22, 28 and in 14 Exterminar / 25 Expandir) and [TROCAR] (inward chevrons between [M] and [E] on 9, 21, 22 Expandir) are not named in the icon list; their meanings were not re-checked against the manual in this pass.\n- P4: the 5 empty middle segments have faint dividers; the count fits the 9-segment Força 1 pattern.\n- Small icon-order variants (e.g. Extrair [E][M] on 27, 28, 31, 38; [E][M] in 36 Expandir) are kept as printed and have no rules impact.\n\nToken vocabulary (unchanged): [E] energy, [M] mineral, [SHIP] Força, [PLANETCARD][ADV] = take a closed planet card, [REVEALPLANET] = reveal a new planet, [ADVRET] = rotate any free card to any action, [GIRE:X] = rotate a free card to action X, [TROCAR] = trade, [ACTIONCARD] = draw 1 action card. Markers: imediato (lightning), conflito, adversario (opponent icon), continuo (∞, persistent).\n\nOwner rulings (2026-12-28): card #38 confirmed; conflict = markers on the same space; card 25 = you rotate the opponent's free card; Expandir conflict Força bonuses only count on their planet."
+}
